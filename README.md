@@ -1,20 +1,146 @@
 <div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+
+# 🧩 Extensio.ai
+
+**Build, preview, and package Chrome extensions with plain English.**
+
+Describe the extension you want. Gemini writes the full Manifest V3 source. Download a ready-to-load ZIP in seconds.
+
 </div>
 
-# Run and deploy your AI Studio app
+---
 
-This contains everything you need to run your app locally.
+## Overview
 
-View your app in AI Studio: https://ai.studio/apps/a95bb9aa-b0db-4e7b-b999-65d6494b66e5
+Extensio.ai is an AI-powered Chrome extension generator. Users describe what they want in natural language, and the app calls the Gemini API to generate a complete, working Manifest V3 extension — `manifest.json`, `popup.html`, `popup.js`, `popup.css`, and any content/background scripts the extension needs. From there, users can iterate on the extension conversationally, browse a template gallery, publish to a community showcase, and download a packaged `.zip` ready to load into Chrome.
 
-## Run Locally
+## Features
 
-**Prerequisites:**  Node.js
+- **AI Generation** — describe an extension idea and get a full, working Manifest V3 project back as structured JSON.
+- **AI Copilot / Iteration** — keep chatting to modify an existing extension; the model returns the complete updated file set.
+- **Templates Gallery** — pre-built prompt seeds across Productivity, Privacy & Security, Developer Tools, Social & Media, Fun & Games, and Automation.
+- **Community Page** — browse, clone, and fork extensions published by other users.
+- **Dashboard** — manage your saved projects, revisions, and download history.
+- **One-click packaging** — bundles all generated files into a downloadable `.zip` via JSZip.
+- **Auth** — email/password and Google sign-in via Firebase Authentication.
+- **Light/Dark theme**, persisted locally alongside your projects.
+- **Optional feature toggles** for generated extensions: monetization button, webhook integration, and basic localization.
 
+## Tech Stack
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS 4 |
+| Backend | Express (served via a custom Vite middleware server) |
+| AI | Google Gemini API (`@google/genai`) |
+| Auth | Firebase Authentication |
+| Packaging | JSZip |
+| Icons / Motion | lucide-react, motion |
+
+## Project Structure
+
+```
+Extension.AI/
+├── server.ts               # Express server + Gemini API routes (/api/generate, /api/iterate)
+├── index.html               # Vite entry HTML
+├── src/
+│   ├── main.tsx              # React entry point
+│   ├── App.tsx                # Root component, view routing, local persistence
+│   ├── firebase.ts            # Firebase config & auth exports
+│   ├── types.ts                # Shared TypeScript interfaces
+│   ├── index.css                # Global styles / Tailwind
+│   ├── components/
+│   │   ├── Header.tsx
+│   │   ├── LandingPage.tsx
+│   │   ├── LoginPage.tsx / SignupPage.tsx / AuthPages.tsx
+│   │   ├── TemplatesPage.tsx
+│   │   ├── CommunityPage.tsx
+│   │   ├── DashboardPage.tsx
+│   │   └── GeneratePage.tsx     # Core AI builder/editor UI
+│   └── data/
+│       ├── gallery.ts            # Seed community extensions
+│       └── templates.ts          # Seed template library
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18+ recommended)
+- A [Gemini API key](https://ai.google.dev/) from Google AI Studio
+
+### Installation
+
+```bash
+git clone https://github.com/rahulbirdi/Extension.AI.git
+cd Extension.AI
+npm install
+```
+
+### Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+> The app also uses a Firebase project for authentication. The default config lives in `src/firebase.ts` — replace it with your own Firebase project's config if you're deploying this yourself.
+
+### Run locally
+
+```bash
+npm run dev
+```
+
+The app will be available at **http://localhost:3000**.
+
+### Build for production
+
+```bash
+npm run build
+npm start
+```
+
+`npm run build` compiles the frontend with Vite and bundles the Express server into `dist/server.cjs`; `npm start` runs the production bundle.
+
+### Type-check
+
+```bash
+npm run lint
+```
+
+## How It Works
+
+1. **Describe** — type a description of the extension you want on the Generate page (optionally toggle advanced features like monetization or webhook support).
+2. **Generate** — the request hits `POST /api/generate`, which prompts Gemini with a strict JSON schema and returns a complete file set for a Manifest V3 extension.
+3. **Iterate** — follow-up instructions hit `POST /api/iterate`, sending the current files back to Gemini along with your requested changes; it returns the full, updated project.
+4. **Preview & Package** — review the generated files in the built-in editor, then download a packaged `.zip` you can load directly into Chrome via `chrome://extensions` → "Load unpacked".
+5. **Publish (optional)** — save the extension to your dashboard and optionally publish it to the community gallery for others to browse and clone.
+
+## Scripts
+
+| Script | Description |
+|---|---|
+| `npm run dev` | Start the dev server (Vite middleware + Express + Gemini routes) |
+| `npm run build` | Build the frontend and bundle the production server |
+| `npm start` | Run the production server bundle |
+| `npm run clean` | Remove build output |
+| `npm run lint` | Type-check the project with `tsc --noEmit` |
+
+## Security
+
+See [SECURITY.md](./SECURITY.md) for details on reporting vulnerabilities.
+
+## License
+
+No license file is currently included in this repository. Add one (e.g. MIT) if you intend for others to reuse this code.
+
+---
+
+<div align="center">
+<sub>© 2026 Extensio.ai — Build, preview, test, and pack Chrome extensions with words.</sub>
+</div>
