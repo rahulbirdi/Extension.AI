@@ -3,8 +3,11 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
+// Models to try in order when one is unavailable
+const MODEL_CASCADE = ["gemini-2.5-flash", "gemini-2.0-flash"];
+
 // Retry helper: retries fn up to maxRetries times on 503/UNAVAILABLE errors
-async function withRetry<T>(fn: () => Promise<T>, maxRetries = 3, baseDelayMs = 2000): Promise<T> {
+async function withRetry<T>(fn: () => Promise<T>, maxRetries = 2, baseDelayMs = 1500): Promise<T> {
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
       return await fn();
@@ -17,8 +20,8 @@ async function withRetry<T>(fn: () => Promise<T>, maxRetries = 3, baseDelayMs = 
         err?.status === 503;
 
       if (isRetryable && attempt < maxRetries) {
-        const delay = baseDelayMs * Math.pow(2, attempt); // exponential backoff: 2s, 4s, 8s
-        console.warn(`[Gemini] 503 / high-demand error. Retrying in ${delay}ms (attempt ${attempt + 1}/${maxRetries})...`);
+        const delay = baseDelayMs * Math.pow(2, attempt); // 1.5s, 3s
+        console.warn(`[Gemini] Overloaded. Retrying in ${delay}ms (attempt ${attempt + 1}/${maxRetries})...`);
         await new Promise((res) => setTimeout(res, delay));
         continue;
       }
@@ -26,6 +29,33 @@ async function withRetry<T>(fn: () => Promise<T>, maxRetries = 3, baseDelayMs = 
     }
   }
   throw new Error("withRetry: exhausted retries");
+}
+
+// Try each model in MODEL_CASCADE, falling back on 503/UNAVAILABLE
+async function withModelFallback<T>(makeRequest: (model: string) => Promise<T>): Promise<T> {
+  let lastErr: any;
+  for (const model of MODEL_CASCADE) {
+    try {
+      console.log(`[Gemini] Trying model: ${model}`);
+      return await withRetry(() => makeRequest(model));
+    } catch (err: any) {
+      const message: string = err?.message || "";
+      const isOverloaded =
+        message.includes("503") ||
+        message.includes("UNAVAILABLE") ||
+        message.includes("high demand") ||
+        err?.status === 503;
+
+      lastErr = err;
+      if (isOverloaded) {
+        console.warn(`[Gemini] Model "${model}" unavailable. Falling back to next model...`);
+        continue;
+      }
+      // Non-503 error — don't fall back, just throw
+      throw err;
+    }
+  }
+  throw lastErr ?? new Error("All Gemini models unavailable. Please try again shortly.");
 }
 
 export interface ExtensionFile {
@@ -127,9 +157,9 @@ export async function generateExtension(
   const userPrompt = `Build a complete Chrome Extension with the following description:\n"${prompt}"\n${featureInstructions}\n\nEnsure that you generate 'manifest.json' (Manifest V3), 'background.js', 'popup.html', 'popup.js', and 'popup.css' with production-grade, complete code.`;
 
   try {
-    const response = await withRetry(() =>
+    const response = await withModelFallback((model) =>
       ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model,
         contents: userPrompt,
         config: {
           systemInstruction: GENERATION_SYSTEM_INSTRUCTION,
@@ -197,9 +227,9 @@ User request for modifications:
 Please return the fully updated complete set of files. Ensure every file is fully populated, including all unmodified files. Ensure Manifest V3 standards are fully preserved.`;
 
   try {
-    const response = await withRetry(() =>
+    const response = await withModelFallback((model) =>
       ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model,
         contents: userPrompt,
         config: {
           systemInstruction: ITERATION_SYSTEM_INSTRUCTION,
