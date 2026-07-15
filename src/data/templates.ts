@@ -7,8 +7,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Group, search, and sort open tabs to declutter your browser session in one click.",
     category: "Productivity",
     difficulty: "Beginner",
-    promptSeed: "Create a tab organizer Chrome extension. The popup should show a list of all open tabs, grouped by domain. Include a search bar to filter tabs, a button to close duplicate tabs, and a button to group tabs into window containers.",
-    iconName: "FolderKanban"
+    promptSeed: "Create a tab organizer Chrome extension. The popup should show a list of all open tabs, grouped by domain. Include a search bar to filter tabs, a button to close duplicate tabs, and a button to group tabs into window containers."
   },
   {
     id: "reading-mode",
@@ -16,8 +15,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Strip ads, sidebars, and clutter from any blog post or article for distraction-free reading.",
     category: "Productivity",
     difficulty: "Beginner",
-    promptSeed: "Create a Reading Mode extension that strips out ads, sidebars, scripts, and clutter from the current page. The popup should have toggles to enable Reading Mode, adjust font size, toggle dark mode for the reading container, and show an estimate of reading time.",
-    iconName: "BookOpen"
+    promptSeed: "Create a Reading Mode extension that strips out ads, sidebars, scripts, and clutter from the current page. The popup should have toggles to enable Reading Mode, adjust font size, toggle dark mode for the reading container, and show an estimate of reading time."
   },
   {
     id: "screenshot-annotate",
@@ -25,8 +23,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Capture visible page areas and overlay drawings, arrows, and text immediately.",
     category: "Productivity",
     difficulty: "Intermediate",
-    promptSeed: "Create a Screenshot extension. It should use chrome.tabs.captureVisibleTab to take a screenshot of the active tab, display it in a popup canvas, and provide tools for drawing red arrows, highlights, and adding text before saving.",
-    iconName: "Camera"
+    promptSeed: "Create a Screenshot extension. It should use chrome.tabs.captureVisibleTab to take a screenshot of the active tab, display it in a popup canvas, and provide tools for drawing red arrows, highlights, and adding text before saving."
   },
   {
     id: "social-media-timer",
@@ -34,8 +31,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Set daily timers for addictive sites and view interactive limits to recover your attention.",
     category: "Productivity",
     difficulty: "Intermediate",
-    promptSeed: "Create a Social Media Block Timer extension. Keep track of time spent on domains like 'twitter.com', 'youtube.com', or 'facebook.com' via active tab listeners. Display a running clock in the popup and auto-close tabs when daily configured limits (e.g., 30 mins) are breached.",
-    iconName: "Hourglass"
+    promptSeed: "Create a Social Media Block Timer extension. Keep track of time spent on domains like 'twitter.com', 'youtube.com', or 'facebook.com' via active tab listeners. Display a running clock in the popup and auto-close tabs when daily configured limits (e.g., 30 mins) are breached."
   },
   {
     id: "password-strength-checker",
@@ -43,8 +39,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Analyze passphrases in real-time, checking vulnerability and generating military-grade alternatives.",
     category: "Privacy & Security",
     difficulty: "Beginner",
-    promptSeed: "Create a Password Helper extension. The popup should let users type a password and see real-time strength feedback (using entropy calculators, length checks, and special char checks). It should also include a secure password generator with customizable length and character sets.",
-    iconName: "ShieldCheck"
+    promptSeed: "Create a Password Helper extension. The popup should let users type a password and see real-time strength feedback (using entropy calculators, length checks, and special char checks). It should also include a secure password generator with customizable length and character sets."
   },
   {
     id: "custom-new-tab",
@@ -52,8 +47,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Replace standard new tabs with a modern widget board: greeting, clock, focus target, and links.",
     category: "Productivity",
     difficulty: "Beginner",
-    promptSeed: "Create a Custom New Tab extension that replaces the default browser startup page. Show a large, beautiful modern clock, a personalized greeting based on the time of day, a daily focus input, and a Grid of customizable speed-dial bookmarks.",
-    iconName: "Layout"
+    promptSeed: "Create a Custom New Tab extension that replaces the default browser startup page. Show a large, beautiful modern clock, a personalized greeting based on the time of day, a daily focus input, and a Grid of customizable speed-dial bookmarks."
   },
   {
     id: "auto-form-filler",
@@ -61,8 +55,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Store secure profile fields and instantly autofill registration and checkouts.",
     category: "Automation",
     difficulty: "Intermediate",
-    promptSeed: "Create a Form Autofill extension. The popup should let the user configure their Name, Email, Address, and Phone. Include a floating inject button in the active tab that locates forms and automatically fills them with the stored credentials.",
-    iconName: "FileCheck"
+    promptSeed: "Create a Form Autofill extension. The popup should let the user configure their Name, Email, Address, and Phone. Include a floating inject button in the active tab that locates forms and automatically fills them with the stored credentials."
   },
   {
     id: "color-picker",
@@ -70,8 +63,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "An eye-dropper to extract colors from any pixel on your screen and copy hex/rgb values.",
     category: "Developer Tools",
     difficulty: "Beginner",
-    promptSeed: "Create an Eye-Dropper Color Picker extension. When opened, it activates the EyeDropper API in the active tab to let users click any pixel on the screen. Save color history in extension storage and copy the clicked color code in HEX, RGB, or HSL format.",
-    iconName: "Pipette"
+    promptSeed: "Create an Eye-Dropper Color Picker extension. When opened, it activates the EyeDropper API in the active tab to let users click any pixel on the screen. Save color history in extension storage and copy the clicked color code in HEX, RGB, or HSL format."
   },
   {
     id: "article-saver",
@@ -79,8 +71,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Bookmark pages with tags, quick summaries, and offline cache for a tidy queue.",
     category: "Productivity",
     difficulty: "Intermediate",
-    promptSeed: "Create a Read Later article saver extension. Users click to save the current tab's URL, title, and a quick highlighted text citation. The popup displays saved cards with search filters, tags, and a 'mark as read' checkbox.",
-    iconName: "Bookmark"
+    promptSeed: "Create a Read Later article saver extension. Users click to save the current tab's URL, title, and a quick highlighted text citation. The popup displays saved cards with search filters, tags, and a 'mark as read' checkbox."
   },
   {
     id: "pomodoro-focus-timer",
@@ -88,8 +79,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "A floating Pomodoro timer with progress visuals, cycles, and desktop alarms.",
     category: "Productivity",
     difficulty: "Beginner",
-    promptSeed: "Create a Pomodoro Focus Timer Chrome extension. The popup features a beautiful circular countdown timer (25 minutes focus, 5 minutes short break). Support background alarm notifications, play/pause buttons, and custom sound notification triggers.",
-    iconName: "Timer"
+    promptSeed: "Create a Pomodoro Focus Timer Chrome extension. The popup features a beautiful circular countdown timer (25 minutes focus, 5 minutes short break). Support background alarm notifications, play/pause buttons, and custom sound notification triggers."
   },
   {
     id: "cookie-consent-blocker",
@@ -97,8 +87,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Intelligently auto-refuse cookie banners and overlays in the background.",
     category: "Privacy & Security",
     difficulty: "Intermediate",
-    promptSeed: "Create a Cookie Banner Auto-Blocker. It injects a content script on all sites to locate cookie consent popups, modal overlays, and dialog boxes by scanning for common CSS selectors or id tags (e.g. 'cookie', 'consent', 'gdpr') and hiding or auto-clicking 'Deny' / 'Accept Essential'.",
-    iconName: "Cookie"
+    promptSeed: "Create a Cookie Banner Auto-Blocker. It injects a content script on all sites to locate cookie consent popups, modal overlays, and dialog boxes by scanning for common CSS selectors or id tags (e.g. 'cookie', 'consent', 'gdpr') and hiding or auto-clicking 'Deny' / 'Accept Essential'."
   },
   {
     id: "youtube-stats-overlay",
@@ -106,8 +95,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Display engagement rates, keyword tags, and channel stats right on the video page.",
     category: "Social & Media",
     difficulty: "Intermediate",
-    promptSeed: "Create a YouTube statistics overlay. The extension scans active YouTube video URLs, overlays video tags, likes-to-views percentages, subscriber counts, and comments-per-view directly underneath the video title or on a toggleable overlay sidebar.",
-    iconName: "Youtube"
+    promptSeed: "Create a YouTube statistics overlay. The extension scans active YouTube video URLs, overlays video tags, likes-to-views percentages, subscriber counts, and comments-per-view directly underneath the video title or on a toggleable overlay sidebar."
   },
   {
     id: "json-viewer",
@@ -115,8 +103,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Convert raw minified JSON into clean, collapsible, interactive syntax-highlighted trees.",
     category: "Developer Tools",
     difficulty: "Beginner",
-    promptSeed: "Create an interactive JSON Formatter and Viewer. It intercepts plain text JSON pages, auto-formats them with indented syntax highlighting, and provides toggles to collapse/expand objects, copy specific sub-properties, and search keys.",
-    iconName: "Braces"
+    promptSeed: "Create an interactive JSON Formatter and Viewer. It intercepts plain text JSON pages, auto-formats them with indented syntax highlighting, and provides toggles to collapse/expand objects, copy specific sub-properties, and search keys."
   },
   {
     id: "custom-cursor",
@@ -124,8 +111,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Change default browser pointer icons to animated images and custom graphics.",
     category: "Fun & Games",
     difficulty: "Beginner",
-    promptSeed: "Create a Custom Cursor extension. The popup should let users select from a variety of adorable retro, pixelated, or custom cursor designs. Inject a lightweight CSS file into every webpage overriding the default 'cursor' property with the chosen URL.",
-    iconName: "MousePointer"
+    promptSeed: "Create a Custom Cursor extension. The popup should let users select from a variety of adorable retro, pixelated, or custom cursor designs. Inject a lightweight CSS file into every webpage overriding the default 'cursor' property with the chosen URL."
   },
   {
     id: "price-drop-alert",
@@ -133,8 +119,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Track online catalog prices and send alarms when targets are triggered.",
     category: "Automation",
     difficulty: "Advanced",
-    promptSeed: "Create a Price Tracker extension. When on an ecommerce site, the content script parses the current price. Users can add the item to a dashboard list with a target threshold. The background worker periodic alarms scan stored items for updates.",
-    iconName: "TrendingDown"
+    promptSeed: "Create a Price Tracker extension. When on an ecommerce site, the content script parses the current price. Users can add the item to a dashboard list with a target threshold. The background worker periodic alarms scan stored items for updates."
   },
   {
     id: "quick-notes",
@@ -142,8 +127,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "A fast floating scratchpad in your popup that autosaves notes to local storage.",
     category: "Productivity",
     difficulty: "Beginner",
-    promptSeed: "Create a Quick Notes extension. It provides an elegant, spacious rich-text editor in the popup that automatically saves text on every keystroke. Include quick color tags, export to .txt, search tool, and a character counter.",
-    iconName: "Clipboard"
+    promptSeed: "Create a Quick Notes extension. It provides an elegant, spacious rich-text editor in the popup that automatically saves text on every keystroke. Include quick color tags, export to .txt, search tool, and a character counter."
   },
   {
     id: "http-header-inspector",
@@ -151,8 +135,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Examine HTTP requests/responses, cookie parameters, and active page resources.",
     category: "Developer Tools",
     difficulty: "Advanced",
-    promptSeed: "Create an HTTP Header Inspector extension. Use chrome.webRequest or chrome.declarativeNetRequest to inspect incoming headers, cookie tags, and page weight for the current active tab. Organize headers into interactive cards.",
-    iconName: "Globe"
+    promptSeed: "Create an HTTP Header Inspector extension. Use chrome.webRequest or chrome.declarativeNetRequest to inspect incoming headers, cookie tags, and page weight for the current active tab. Organize headers into interactive cards."
   },
   {
     id: "text-highlighter-saver",
@@ -160,8 +143,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Highlight text selections on any site and organize notes in a side drawer.",
     category: "Productivity",
     difficulty: "Intermediate",
-    promptSeed: "Create a Text Highlighter extension. The content script allows users to highlight selected text on any webpage in green, yellow, or pink. Highlights should persist on page reload and be collected in a sidebar drawer with search.",
-    iconName: "Highlighter"
+    promptSeed: "Create a Text Highlighter extension. The content script allows users to highlight selected text on any webpage in green, yellow, or pink. Highlights should persist on page reload and be collected in a sidebar drawer with search."
   },
   {
     id: "incognito-tab-opener",
@@ -169,8 +151,7 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Open the current page instantly inside an incognito tab with one click.",
     category: "Privacy & Security",
     difficulty: "Beginner",
-    promptSeed: "Create an Incognito Opener extension. The popup provides a single high-impact button that closes the active tab and immediately reopens that same URL in a secure private Incognito window using the chrome.windows.create API.",
-    iconName: "EyeOff"
+    promptSeed: "Create an Incognito Opener extension. The popup provides a single high-impact button that closes the active tab and immediately reopens that same URL in a secure private Incognito window using the chrome.windows.create API."
   },
   {
     id: "social-share-buttons",
@@ -178,7 +159,6 @@ export const TEMPLATES: TemplateItem[] = [
     description: "Instantly broadcast current pages or selections to social networks.",
     category: "Social & Media",
     difficulty: "Beginner",
-    promptSeed: "Create a Social Share extension. Instantly package the current tab's active title, URL, and any highlighted text selection into quick clickable share links for Twitter, Reddit, LinkedIn, and Facebook, with option to copy markdown links.",
-    iconName: "Share2"
+    promptSeed: "Create a Social Share extension. Instantly package the current tab's active title, URL, and any highlighted text selection into quick clickable share links for Twitter, Reddit, LinkedIn, and Facebook, with option to copy markdown links."
   }
 ];

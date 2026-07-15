@@ -36,7 +36,7 @@ export const GALLERY_EXTENSIONS: ExtensionProject[] = [
 </head>
 <body>
   <div class="card">
-    <h2>🛡️ Focus Shield</h2>
+    <h2>Focus Shield</h2>
     <p>Enter websites to block (e.g. twitter.com):</p>
     <div class="row">
       <input type="text" id="siteInput" placeholder="facebook.com">
@@ -138,11 +138,7 @@ button {
   border: none;
   padding: 6px 12px;
   border-radius: 4px;
-  cursor: pointer;
   font-weight: 500;
-}
-button:hover {
-  background: #7c3aed;
 }
 ul {
   list-style: none;
@@ -164,10 +160,6 @@ li {
   color: #ef4444;
   border: none;
   padding: 2px 6px;
-  cursor: pointer;
-}
-.delete-btn:hover {
-  color: #f87171;
 }`
       }
     ]
@@ -206,8 +198,8 @@ li {
 </head>
 <body>
   <div class="card">
-    <h3>🎨 Palette Builder</h3>
-    <button id="pickBtn" class="primary-btn">🔍 Pick Color from Page</button>
+    <h3>Palette Builder</h3>
+    <button id="pickBtn" class="primary-btn">Pick Color from Page</button>
     <div class="divider"></div>
     <div class="colors-grid" id="paletteGrid"></div>
   </div>
@@ -289,11 +281,7 @@ h3 {
   border: none;
   padding: 8px;
   border-radius: 4px;
-  cursor: pointer;
   font-weight: bold;
-}
-.primary-btn:hover {
-  background: #0369a1;
 }
 .divider {
   height: 1px;
@@ -308,12 +296,7 @@ h3 {
 .color-item {
   aspect-ratio: 1;
   border-radius: 4px;
-  cursor: pointer;
   border: 1px solid #52525b;
-  transition: transform 0.1s;
-}
-.color-item:hover {
-  transform: scale(1.1);
 }`
       }
     ]
@@ -352,7 +335,7 @@ h3 {
 </head>
 <body>
   <div class="box">
-    <h3>⚡ Playback Controller</h3>
+    <h3>Playback Controller</h3>
     <div class="slidecontainer">
       <input type="range" min="5" max="40" value="20" class="slider" id="speedSlider">
       <p>Speed: <span id="speedValue">2.00</span>x</p>
@@ -415,7 +398,6 @@ h3 {
   padding: 6px;
   color: white;
   border-radius: 4px;
-  cursor: pointer;
 }`
       }
     ]

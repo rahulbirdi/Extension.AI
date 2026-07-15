@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Header from "./components/Header";
 import LandingPage from "./components/LandingPage";
-import LoginPage from "./components/LoginPage";
-import SignupPage from "./components/SignupPage";
+import AuthPages from "./components/AuthPages";
 import TemplatesPage from "./components/TemplatesPage";
 import CommunityPage from "./components/CommunityPage";
 import DashboardPage from "./components/DashboardPage";
@@ -35,7 +34,22 @@ export default function App() {
     const saved = localStorage.getItem("ext_projects");
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const projs = JSON.parse(saved);
+        if (Array.isArray(projs)) {
+          return projs.map((proj: any) => {
+            if (proj && Array.isArray(proj.files)) {
+              const seen = new Set<string>();
+              proj.files = proj.files.filter((file: any) => {
+                if (!file.path) return false;
+                if (seen.has(file.path)) return false;
+                seen.add(file.path);
+                return true;
+              });
+            }
+            return proj;
+          });
+        }
+        return [];
       } catch (e) {
         return [];
       }
@@ -48,7 +62,17 @@ export default function App() {
     const saved = localStorage.getItem("ext_current_project");
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const proj = JSON.parse(saved);
+        if (proj && Array.isArray(proj.files)) {
+          const seen = new Set<string>();
+          proj.files = proj.files.filter((file: any) => {
+            if (!file.path) return false;
+            if (seen.has(file.path)) return false;
+            seen.add(file.path);
+            return true;
+          });
+        }
+        return proj;
       } catch (e) {
         return null;
       }
@@ -216,7 +240,7 @@ export default function App() {
   const userPublishedProjects = myExtensions.filter((p) => p.published);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-zinc-100 dark:bg-[#0a0a0f] dark:text-zinc-100 light:bg-slate-50 light:text-zinc-900 transition-colors duration-150">
+    <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-[#0a0a0f] dark:text-zinc-100 transition-colors duration-150">
       {/* Global Header */}
       <Header
         currentView={currentView}
@@ -233,11 +257,12 @@ export default function App() {
           <LandingPage setView={setView} user={user} />
         )}
 
-        {(currentView === "login") && (
-          <LoginPage onAuthSuccess={handleAuthSuccess} setView={setView} />
-        )}
-        {(currentView === "signup") && (
-          <SignupPage onAuthSuccess={handleAuthSuccess} setView={setView} />
+        {(currentView === "login" || currentView === "signup") && (
+          <AuthPages
+            initialMode={currentView === "login" ? "login" : "signup"}
+            onAuthSuccess={handleAuthSuccess}
+            setView={setView}
+          />
         )}
 
         {currentView === "templates" && (
@@ -275,23 +300,21 @@ export default function App() {
         )}
       </main>
 
-      {/* Styled Footer — hidden on auth pages */}
-      {currentView !== "login" && currentView !== "signup" && (
-        <footer className="border-t border-zinc-200/50 bg-white py-8 text-center text-xs text-zinc-400 dark:border-zinc-800/50 dark:bg-zinc-950 transition-colors">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="font-semibold text-zinc-500 dark:text-zinc-400">
-              © 2026 Extensio.ai — AI Chrome Extension Generator. Build, preview, test, and pack chrome add-ons with words.
-            </p>
-            <div className="mt-3 flex justify-center gap-4 text-[11px] font-medium text-zinc-500 dark:text-zinc-500">
-              <a href="#" onClick={(e) => { e.preventDefault(); alert("Terms of Service info panel placeholder."); }} className="hover:underline">Terms of Service</a>
-              <span>•</span>
-              <a href="#" onClick={(e) => { e.preventDefault(); alert("Privacy Policy info panel placeholder."); }} className="hover:underline">Privacy Policy</a>
-              <span>•</span>
-              <a href="#" onClick={(e) => { e.preventDefault(); alert("Documentation center placeholder."); }} className="hover:underline">Documentation</a>
-            </div>
+      {/* Styled Footer */}
+      <footer className="border-t border-zinc-200/50 bg-white py-8 text-center text-xs text-zinc-400 dark:border-zinc-800/50 dark:bg-zinc-950 transition-colors">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="font-semibold text-zinc-500 dark:text-zinc-400">
+            © 2026 Extensio.ai — AI Chrome Extension Generator. Build, preview, test, and pack chrome add-ons with words.
+          </p>
+          <div className="mt-3 flex justify-center gap-4 text-[11px] font-medium text-zinc-500 dark:text-zinc-500">
+            <a href="#" onClick={(e) => { e.preventDefault(); alert("Terms of Service info panel placeholder."); }} className="">Terms of Service</a>
+            <span>•</span>
+            <a href="#" onClick={(e) => { e.preventDefault(); alert("Privacy Policy info panel placeholder."); }} className="">Privacy Policy</a>
+            <span>•</span>
+            <a href="#" onClick={(e) => { e.preventDefault(); alert("Documentation center placeholder."); }} className="">Documentation</a>
           </div>
-        </footer>
-      )}
+        </div>
+      </footer>
     </div>
   );
 }

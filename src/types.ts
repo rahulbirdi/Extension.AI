@@ -2,9 +2,7 @@ export interface User {
   name: string;
   email: string;
   loggedIn: boolean;
-  tier: "Free" | "Pro Builder";
-  photoURL?: string;
-  uid?: string;
+  tier: "Free" | "Pro";
 }
 
 export interface ExtensionFile {
@@ -46,7 +44,6 @@ export interface TemplateItem {
   category: "Productivity" | "Privacy & Security" | "Developer Tools" | "Social & Media" | "Fun & Games" | "Automation";
   difficulty: "Beginner" | "Intermediate" | "Advanced";
   promptSeed: string;
-  iconName: string;
 }
 
 export interface ChatMessage {
