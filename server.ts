@@ -23,7 +23,13 @@ app.post("/api/generate", async (req, res) => {
     res.json(data);
   } catch (error: any) {
     console.error("AI Generation Error:", error);
-    res.status(500).json({ error: error.message || "Failed to generate Chrome Extension" });
+    const msg: string = error?.message || "";
+    const isOverloaded = msg.includes("503") || msg.includes("UNAVAILABLE") || msg.includes("high demand");
+    const statusCode = isOverloaded ? 503 : 500;
+    const friendlyMsg = isOverloaded
+      ? "The AI model is currently overloaded. Please wait a moment and try again."
+      : msg || "Failed to generate Chrome Extension";
+    res.status(statusCode).json({ error: friendlyMsg });
   }
 });
 
@@ -42,7 +48,13 @@ app.post("/api/iterate", async (req, res) => {
     res.json(data);
   } catch (error: any) {
     console.error("AI Iteration Error:", error);
-    res.status(500).json({ error: error.message || "Failed to modify Chrome Extension" });
+    const msg: string = error?.message || "";
+    const isOverloaded = msg.includes("503") || msg.includes("UNAVAILABLE") || msg.includes("high demand");
+    const statusCode = isOverloaded ? 503 : 500;
+    const friendlyMsg = isOverloaded
+      ? "The AI model is currently overloaded. Please wait a moment and try again."
+      : msg || "Failed to modify Chrome Extension";
+    res.status(statusCode).json({ error: friendlyMsg });
   }
 });
 
