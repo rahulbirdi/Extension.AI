@@ -3,6 +3,7 @@ import JSZip from "jszip";
 import { TEMPLATES } from "../data/templates";
 import { TemplateItem, ExtensionProject, ExtensionFile, ChatMessage, ExtensionRevision } from "../types";
 import { Zap, Lightbulb, Code } from "lucide-react";
+import GenerationProgress from "./GenerationProgress";
 
 interface GeneratePageProps {
   currentProject: ExtensionProject | null;
@@ -28,8 +29,9 @@ export default function GeneratePage({
   // UI States
   const [blueprintsOpen, setBlueprintsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [loadingMessage, setLoadingMessage] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [generationStep, setGenerationStep] = useState(1);
+  const [statusText, setStatusText] = useState("Validating generated files...");
   const [activeTab, setActiveTab] = useState<"code" | "preview" | "diff" | "history" | "assets" | "security">("preview");
   const [selectedFilePath, setSelectedFilePath] = useState<string>("manifest.json");
   const [deviceMode, setDeviceMode] = useState<"popup" | "tablet" | "full">("popup");
@@ -49,30 +51,6 @@ export default function GeneratePage({
   ]);
   const [copilotLoading, setCopilotLoading] = useState(false);
 
-  // Message cycles for the loader
-  const LOADER_MESSAGES = [
-    "Analyzing requirements and structure...",
-    "Drafting Manifest V3 config file...",
-    "Designing popup.html layout and buttons...",
-    "Assembling popup.js interactivity script...",
-    "Polishing CSS spacing and typography variables...",
-    "Integrating advanced custom webhook callbacks...",
-    "Running static code permissions check...",
-    "Compiling Sandbox preview engine...",
-  ];
-
-  // Rotate loading messages
-  useEffect(() => {
-    if (!loading) return;
-    let idx = 0;
-    setLoadingMessage(LOADER_MESSAGES[0]);
-    const interval = setInterval(() => {
-      idx = (idx + 1) % LOADER_MESSAGES.length;
-      setLoadingMessage(LOADER_MESSAGES[idx]);
-    }, 2500);
-    return () => clearInterval(interval);
-  }, [loading]);
-
   const deDuplicateFiles = (files: ExtensionFile[]): ExtensionFile[] => {
     const seen = new Set<string>();
     return (files || []).filter(f => {
@@ -89,7 +67,15 @@ export default function GeneratePage({
     if (!prompt.trim()) return;
 
     setLoading(true);
+    setGenerationStep(1);
+
     try {
+      // Step 1: Analyzing Intent
+      setGenerationStep(1);
+      await new Promise(resolve => setTimeout(resolve, 800));
+
+      // Step 2: Writing Manifest V3
+      setGenerationStep(2);
       const response = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -101,8 +87,20 @@ export default function GeneratePage({
         throw new Error(errData.error || "Failed to generate extension files.");
       }
 
+      // Step 3: Generating Scripts
+      setGenerationStep(3);
+      await new Promise(resolve => setTimeout(resolve, 600));
+
       const data = await response.json();
       const sanitizedFiles = deDuplicateFiles(data.files);
+
+      // Step 4: Creating Assets
+      setGenerationStep(4);
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      // Step 5: Packaging ZIP
+      setGenerationStep(5);
+      await new Promise(resolve => setTimeout(resolve, 400));
 
       // Create new extension project
       const newProj: ExtensionProject = {
@@ -141,6 +139,7 @@ export default function GeneratePage({
       setErrorMsg(err.message || "Failed to generate. Please try again.");
     } finally {
       setLoading(false);
+      setGenerationStep(1);
     }
   };
 
@@ -499,108 +498,12 @@ export default function GeneratePage({
 
   const diffSummary = computeDiff();
 
-  // Find current step index (0 to 4) based on LOADER_MESSAGES index (0 to 7)
-  const getLoaderStepIndex = (msg: string) => {
-    const idx = LOADER_MESSAGES.indexOf(msg);
-    if (idx <= 0) return 0; // "Analyzing requirements..."
-    if (idx === 1) return 1; // "Drafting Manifest..."
-    if (idx === 2 || idx === 4) return 2; // HTML popup & CSS spacing
-    if (idx === 3 || idx === 5) return 3; // popup.js script & Webhook
-    return 4; // permissions check & compiling preview
-  };
-
-  const PIPELINE_STEPS = [
-    { title: "Architectural Analysis", desc: "Synthesizing requirements & structuring modules" },
-    { title: "Manifest Compilation", desc: "Generating secure Manifest V3 specifications" },
-    { title: "UI Layout & Styles", desc: "Drafting popup HTML templates & modern CSS cards" },
-    { title: "Interactivity & Logic", desc: "Engineering javascript hooks & API state binders" },
-    { title: "Sandbox Packaging", desc: "Running security audits & compiling browser preview" }
-  ];
-
-  const currentStepIndex = getLoaderStepIndex(loadingMessage);
-  const progressPercent = Math.min((currentStepIndex + 1) * 20, 95);
-
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 transition-colors">
       {/* Dynamic Loader Overlay */}
       {loading && (
-        <div className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-zinc-950/95 p-6 backdrop-blur-md">
-          <div className="flex flex-col items-center w-full max-w-xl bg-zinc-900/60 border border-zinc-800/80 p-8 rounded-3xl shadow-2xl relative overflow-hidden">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(124,58,237,0.04),transparent_50%)] pointer-events-none" />
-
-            {/* Glowing double-ring code sphere */}
-            <div className="relative flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-tr from-purple-600 to-indigo-600 shadow-xl shadow-indigo-500/20 mb-6">
-              <div className="absolute inset-1.5 rounded-2xl bg-zinc-950 flex items-center justify-center">
-                <span className="text-white font-black text-2xl tracking-widest animate-pulse">AI</span>
-              </div>
-            </div>
-
-            <h2 className="text-2xl font-black text-white tracking-tight">Extensio AI Engine</h2>
-            <p className="mt-1.5 text-xs text-zinc-400 max-w-sm text-center leading-relaxed">
-              Generating secure, production-grade Chrome Extension files (popup.html, popup.js, background.js, manifest.json) without raw placeholders.
-            </p>
-
-            {/* Step-by-step Compilation Progress checklist */}
-            <div className="mt-8 w-full space-y-3 bg-zinc-950/55 rounded-2xl border border-zinc-800/40 p-5 text-left">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500 block mb-3 border-b border-zinc-800/40 pb-2">
-                Assembly Status Log ({currentStepIndex + 1} of 5)
-              </span>
-
-              {PIPELINE_STEPS.map((step, idx) => {
-                const isCompleted = idx < currentStepIndex;
-                const isActive = idx === currentStepIndex;
-                return (
-                  <div key={idx} className="flex items-start gap-3 transition-all duration-300">
-                    {/* Status circle badge */}
-                    <div className="mt-1 flex items-center justify-center shrink-0">
-                      {isCompleted ? (
-                        <span className="text-emerald-500 font-bold text-xs shrink-0">[OK]</span>
-                      ) : isActive ? (
-                        <span className="text-purple-500 font-bold text-xs shrink-0 animate-pulse">[RUNNING]</span>
-                      ) : (
-                        <span className="text-zinc-600 font-bold text-xs shrink-0">[{idx + 1}]</span>
-                      )}
-                    </div>
-
-                    {/* Step texts */}
-                    <div>
-                      <span className={`block text-xs font-bold ${isActive ? "text-purple-400" : isCompleted ? "text-zinc-300" : "text-zinc-500"}`}>
-                        {step.title}
-                      </span>
-                      {isActive && (
-                        <span className="block text-[10px] text-zinc-400 font-mono italic animate-pulse mt-0.5">
-                          → {loadingMessage}
-                        </span>
-                      )}
-                      {!isActive && (
-                        <span className="block text-[10px] text-zinc-500 font-medium">
-                          {step.desc}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Progress bar */}
-            <div className="mt-8 w-full">
-              <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 px-1 mb-1.5 uppercase">
-                <span>Progress</span>
-                <span className="text-purple-400 font-bold">{progressPercent}%</span>
-              </div>
-              <div className="w-full rounded-full bg-zinc-800 h-2 overflow-hidden">
-                <div
-                  className="bg-gradient-to-r from-purple-500 via-indigo-500 to-indigo-400 h-full rounded-full transition-all duration-500 ease-out"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
-            </div>
-
-            <span className="mt-4 text-[9px] text-zinc-500 uppercase tracking-widest font-mono">
-              Please wait... Under 30 seconds
-            </span>
-          </div>
+        <div className="fixed inset-0 z-100 flex items-center justify-center bg-zinc-950/95 p-6 backdrop-blur-md">
+          <GenerationProgress currentStep={generationStep} statusText={loadingMessage} />
         </div>
       )}
 
