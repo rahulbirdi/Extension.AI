@@ -33,31 +33,31 @@ export default function Header({
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-black text-sm shadow-xs">
             E
           </div>
-          <span className="font-sans text-lg font-bold tracking-tight text-zinc-900 dark:text-white">
-            Extensio<span className="text-purple-500">.ai</span>
-          </span>
+          {isDark && (
+            <span className="font-sans text-lg font-bold tracking-tight text-zinc-900 dark:text-white">
+              Extensio<span className="text-purple-500">.ai</span>
+            </span>
+          )}
         </div>
 
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-1.5">
           <button
             onClick={() => setView("templates")}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-              currentView === "templates"
-                ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
-                : "text-zinc-600 dark:text-zinc-400"
-            }`}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${currentView === "templates"
+              ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+              : "text-zinc-600 dark:text-zinc-400"
+              }`}
             id="nav-templates"
           >
             Templates
           </button>
           <button
             onClick={() => setView("gallery")}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-              currentView === "gallery"
-                ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
-                : "text-zinc-600 dark:text-zinc-400"
-            }`}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${currentView === "gallery"
+              ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+              : "text-zinc-600 dark:text-zinc-400"
+              }`}
             id="nav-gallery"
           >
             Community
@@ -67,22 +67,20 @@ export default function Header({
             <>
               <button
                 onClick={() => setView("generate")}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                  currentView === "generate"
-                    ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
-                    : "text-zinc-600 dark:text-zinc-400"
-                }`}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${currentView === "generate"
+                  ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+                  : "text-zinc-600 dark:text-zinc-400"
+                  }`}
                 id="nav-generate"
               >
                 Generate
               </button>
               <button
                 onClick={() => setView("dashboard")}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                  currentView === "dashboard"
-                    ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
-                    : "text-zinc-600 dark:text-zinc-400"
-                }`}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${currentView === "dashboard"
+                  ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+                  : "text-zinc-600 dark:text-zinc-400"
+                  }`}
                 id="nav-dashboard"
               >
                 Dashboard
@@ -96,11 +94,47 @@ export default function Header({
           {/* Theme Toggle */}
           <button
             onClick={toggleTheme}
-            className="rounded-lg p-2 text-zinc-600 dark:text-zinc-400 transition-all text-xs font-bold"
+            className="rounded-lg p-2 text-zinc-600 dark:text-zinc-400 transition-all"
             aria-label="Toggle Theme"
             id="theme-toggle-btn"
           >
-            {isDark ? "Light Mode" : "Dark Mode"}
+            {isDark ? (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+            )}
           </button>
 
           {user ? (
@@ -108,9 +142,6 @@ export default function Header({
               {/* User Email Pill */}
               <div className="hidden sm:flex items-center gap-2 rounded-full bg-zinc-100 px-3.5 py-1.5 text-xs font-semibold text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
                 <span>{user.email}</span>
-                <span className="rounded bg-purple-100 px-1 py-0.5 text-[9px] font-bold text-purple-700 dark:bg-purple-900/60 dark:text-purple-400">
-                  {user.tier}
-                </span>
               </div>
 
               {/* Logout Button */}
@@ -176,11 +207,10 @@ export default function Header({
               setView("templates");
               setMobileMenuOpen(false);
             }}
-            className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
-              currentView === "templates"
-                ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
-                : "text-zinc-600 dark:text-zinc-400"
-            }`}
+            className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${currentView === "templates"
+              ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+              : "text-zinc-600 dark:text-zinc-400"
+              }`}
           >
             Templates
           </button>
@@ -189,11 +219,10 @@ export default function Header({
               setView("gallery");
               setMobileMenuOpen(false);
             }}
-            className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
-              currentView === "gallery"
-                ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
-                : "text-zinc-600 dark:text-zinc-400"
-            }`}
+            className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${currentView === "gallery"
+              ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+              : "text-zinc-600 dark:text-zinc-400"
+              }`}
           >
             Community
           </button>
@@ -205,11 +234,10 @@ export default function Header({
                   setView("generate");
                   setMobileMenuOpen(false);
                 }}
-                className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
-                  currentView === "generate"
-                    ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
-                    : "text-zinc-600 dark:text-zinc-400"
-                }`}
+                className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${currentView === "generate"
+                  ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+                  : "text-zinc-600 dark:text-zinc-400"
+                  }`}
               >
                 Generate
               </button>
@@ -218,11 +246,10 @@ export default function Header({
                   setView("dashboard");
                   setMobileMenuOpen(false);
                 }}
-                className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
-                  currentView === "dashboard"
-                    ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
-                    : "text-zinc-600 dark:text-zinc-400"
-                }`}
+                className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${currentView === "dashboard"
+                  ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+                  : "text-zinc-600 dark:text-zinc-400"
+                  }`}
               >
                 Dashboard
               </button>
@@ -230,9 +257,6 @@ export default function Header({
               {/* Mobile Profile Pill */}
               <div className="flex items-center gap-2 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 p-3 text-xs text-zinc-700 dark:text-zinc-300">
                 <span className="truncate font-semibold">{user.email}</span>
-                <span className="rounded bg-purple-100 px-1.5 py-0.5 text-[9px] font-bold text-purple-700 dark:bg-purple-900/60 dark:text-purple-400 ml-auto shrink-0">
-                  {user.tier}
-                </span>
               </div>
 
               {/* Mobile Logout Button */}

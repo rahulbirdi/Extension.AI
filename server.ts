@@ -25,10 +25,13 @@ app.post("/api/generate", async (req, res) => {
     console.error("AI Generation Error:", error);
     const msg: string = error?.message || "";
     const isOverloaded = msg.includes("503") || msg.includes("UNAVAILABLE") || msg.includes("high demand");
-    const statusCode = isOverloaded ? 503 : 500;
+    const isRateLimited = msg.includes("429") || msg.includes("rate limit");
+    const statusCode = isOverloaded || isRateLimited ? 503 : 500;
     const friendlyMsg = isOverloaded
       ? "The AI model is currently overloaded. Please wait a moment and try again."
-      : msg || "Failed to generate Chrome Extension";
+      : isRateLimited
+        ? "Rate limit exceeded. Please wait a moment and try again."
+        : msg || "Failed to generate Chrome Extension";
     res.status(statusCode).json({ error: friendlyMsg });
   }
 });
@@ -50,10 +53,13 @@ app.post("/api/iterate", async (req, res) => {
     console.error("AI Iteration Error:", error);
     const msg: string = error?.message || "";
     const isOverloaded = msg.includes("503") || msg.includes("UNAVAILABLE") || msg.includes("high demand");
-    const statusCode = isOverloaded ? 503 : 500;
+    const isRateLimited = msg.includes("429") || msg.includes("rate limit");
+    const statusCode = isOverloaded || isRateLimited ? 503 : 500;
     const friendlyMsg = isOverloaded
       ? "The AI model is currently overloaded. Please wait a moment and try again."
-      : msg || "Failed to modify Chrome Extension";
+      : isRateLimited
+        ? "Rate limit exceeded. Please wait a moment and try again."
+        : msg || "Failed to modify Chrome Extension";
     res.status(statusCode).json({ error: friendlyMsg });
   }
 });
@@ -80,18 +86,3 @@ async function startServer() {
 }
 
 startServer();
-
-
-// import Groq from "groq-sdk";
-
-// const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
-
-// // Inside your generation function, replace the old Gemini fetch with this:
-// const chatCompletion = await groq.chat.completions.create({
-//   messages: [
-//     { role: "user", content: "Write a chrome extension for: " + userPrompt }
-//   ],
-//   model: "llama-3.3-70b-versatile",
-// });
-
-// const generatedCode = chatCompletion.choices[0].message.content;

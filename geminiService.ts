@@ -1,12 +1,12 @@
-import { GoogleGenAI, Type } from "@google/genai";
+import Groq from "groq-sdk";
 import dotenv from "dotenv";
 
 dotenv.config();
 
-// Models to try in order when one is unavailable
-const MODEL_CASCADE = ["gemini-2.5-flash"];
+// Groq model to use
+const MODEL = "llama-3.3-70b-versatile";
 
-// Retry helper: retries fn up to maxRetries times on 503/UNAVAILABLE errors
+// Retry helper: retries fn up to maxRetries times on rate limit or server errors
 async function withRetry<T>(fn: () => Promise<T>, maxRetries = 2, baseDelayMs = 1500): Promise<T> {
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
@@ -14,14 +14,17 @@ async function withRetry<T>(fn: () => Promise<T>, maxRetries = 2, baseDelayMs = 
     } catch (err: any) {
       const message: string = err?.message || "";
       const isRetryable =
+        message.includes("429") ||
+        message.includes("rate limit") ||
         message.includes("503") ||
         message.includes("UNAVAILABLE") ||
         message.includes("high demand") ||
+        err?.status === 429 ||
         err?.status === 503;
 
       if (isRetryable && attempt < maxRetries) {
         const delay = baseDelayMs * Math.pow(2, attempt); // 1.5s, 3s
-        console.warn(`[Gemini] Overloaded. Retrying in ${delay}ms (attempt ${attempt + 1}/${maxRetries})...`);
+        console.warn(`[Groq] Rate limited or overloaded. Retrying in ${delay}ms (attempt ${attempt + 1}/${maxRetries})...`);
         await new Promise((res) => setTimeout(res, delay));
         continue;
       }
@@ -29,33 +32,6 @@ async function withRetry<T>(fn: () => Promise<T>, maxRetries = 2, baseDelayMs = 
     }
   }
   throw new Error("withRetry: exhausted retries");
-}
-
-// Try each model in MODEL_CASCADE, falling back on 503/UNAVAILABLE
-async function withModelFallback<T>(makeRequest: (model: string) => Promise<T>): Promise<T> {
-  let lastErr: any;
-  for (const model of MODEL_CASCADE) {
-    try {
-      console.log(`[Gemini] Trying model: ${model}`);
-      return await withRetry(() => makeRequest(model));
-    } catch (err: any) {
-      const message: string = err?.message || "";
-      const isOverloaded =
-        message.includes("503") ||
-        message.includes("UNAVAILABLE") ||
-        message.includes("high demand") ||
-        err?.status === 503;
-
-      lastErr = err;
-      if (isOverloaded) {
-        console.warn(`[Gemini] Model "${model}" unavailable. Falling back to next model...`);
-        continue;
-      }
-      // Non-503 error — don't fall back, just throw
-      throw err;
-    }
-  }
-  throw lastErr ?? new Error("All Gemini models unavailable. Please try again shortly.");
 }
 
 export interface ExtensionFile {
@@ -69,27 +45,20 @@ export interface ExtensionOutput {
   files: ExtensionFile[];
 }
 
-// Lazy initializer for the Gemini Client to avoid crashing the server on startup if the API key is missing.
-let aiInstance: GoogleGenAI | null = null;
+// Lazy initializer for the Groq Client to avoid crashing the server on startup if the API key is missing.
+let groqInstance: Groq | null = null;
 
-export function getGeminiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
+export function getGroqClient(): Groq {
+  const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
     throw new Error(
-      "GEMINI_API_KEY environment variable is not defined. Please add your GEMINI_API_KEY via the Secrets / Settings menu in AI Studio."
+      "GROQ_API_KEY environment variable is not defined. Please add your GROQ_API_KEY to your .env.local file."
     );
   }
-  if (!aiInstance) {
-    aiInstance = new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: {
-          "User-Agent": "aistudio-build-extension-gen",
-        },
-      },
-    });
+  if (!groqInstance) {
+    groqInstance = new Groq({ apiKey });
   }
-  return aiInstance;
+  return groqInstance;
 }
 
 // System Instruction for generating a brand new extension
@@ -132,13 +101,13 @@ CRITICAL REQUIREMENTS:
 Return your response strictly in the JSON format matching the schema provided. Do not wrap the JSON output in markdown block fences.`;
 
 /**
- * Generate a brand new Chrome Extension using Gemini 3.5 Flash
+ * Generate a brand new Chrome Extension using Groq
  */
 export async function generateExtension(
   prompt: string,
   advancedFeatures?: { monetization?: boolean; webhook?: boolean; translation?: boolean }
 ): Promise<ExtensionOutput> {
-  const ai = getGeminiClient();
+  const groq = getGroqClient();
 
   // Incorporate advanced features if selected
   let featureInstructions = "";
@@ -157,43 +126,28 @@ export async function generateExtension(
   const userPrompt = `Build a complete Chrome Extension with the following description:\n"${prompt}"\n${featureInstructions}\n\nEnsure that you generate 'manifest.json' (Manifest V3), 'background.js', 'popup.html', 'popup.js', and 'popup.css' with production-grade, complete code.`;
 
   try {
-    const response = await withModelFallback((model) =>
-      ai.models.generateContent({
-        model,
-        contents: userPrompt,
-        config: {
-          systemInstruction: GENERATION_SYSTEM_INSTRUCTION,
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: Type.OBJECT,
-            required: ["name", "description", "files"],
-            properties: {
-              name: { type: Type.STRING },
-              description: { type: Type.STRING },
-              files: {
-                type: Type.ARRAY,
-                items: {
-                  type: Type.OBJECT,
-                  required: ["path", "content"],
-                  properties: {
-                    path: { type: Type.STRING },
-                    content: { type: Type.STRING },
-                  },
-                },
-              },
-            },
-          },
-        },
+    const response = await withRetry(() =>
+      groq.chat.completions.create({
+        messages: [
+          { role: "system", content: GENERATION_SYSTEM_INSTRUCTION },
+          { role: "user", content: userPrompt }
+        ],
+        model: MODEL,
+        response_format: { type: "json_object" },
+        temperature: 0.7,
       })
     );
 
-    const resultText = response.text;
+    const resultText = response.choices[0]?.message?.content;
     if (!resultText) {
-      throw new Error("No content received from Gemini API");
+      throw new Error("No content received from Groq API");
     }
 
     const parsed: ExtensionOutput = JSON.parse(resultText);
-    if (parsed.files && Array.isArray(parsed.files)) {
+    // Ensure files is always an array
+    if (!parsed.files || !Array.isArray(parsed.files)) {
+      parsed.files = [];
+    } else {
       const seen = new Set<string>();
       parsed.files = parsed.files.filter((file) => {
         if (!file.path) return false;
@@ -204,19 +158,19 @@ export async function generateExtension(
     }
     return parsed;
   } catch (err: any) {
-    console.error("Error generating extension via Gemini Service:", err);
+    console.error("Error generating extension via Groq Service:", err);
     throw err;
   }
 }
 
 /**
- * Iterate and update an existing Chrome Extension using Gemini 3.5 Flash
+ * Iterate and update an existing Chrome Extension using Groq
  */
 export async function iterateExtension(
   prompt: string,
   existingFiles: ExtensionFile[]
 ): Promise<ExtensionOutput> {
-  const ai = getGeminiClient();
+  const groq = getGroqClient();
 
   const userPrompt = `Here is the current state of the Chrome Extension's files:
 ${JSON.stringify(existingFiles, null, 2)}
@@ -227,43 +181,28 @@ User request for modifications:
 Please return the fully updated complete set of files. Ensure every file is fully populated, including all unmodified files. Ensure Manifest V3 standards are fully preserved.`;
 
   try {
-    const response = await withModelFallback((model) =>
-      ai.models.generateContent({
-        model,
-        contents: userPrompt,
-        config: {
-          systemInstruction: ITERATION_SYSTEM_INSTRUCTION,
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: Type.OBJECT,
-            required: ["name", "description", "files"],
-            properties: {
-              name: { type: Type.STRING },
-              description: { type: Type.STRING },
-              files: {
-                type: Type.ARRAY,
-                items: {
-                  type: Type.OBJECT,
-                  required: ["path", "content"],
-                  properties: {
-                    path: { type: Type.STRING },
-                    content: { type: Type.STRING },
-                  },
-                },
-              },
-            },
-          },
-        },
+    const response = await withRetry(() =>
+      groq.chat.completions.create({
+        messages: [
+          { role: "system", content: ITERATION_SYSTEM_INSTRUCTION },
+          { role: "user", content: userPrompt }
+        ],
+        model: MODEL,
+        response_format: { type: "json_object" },
+        temperature: 0.7,
       })
     );
 
-    const resultText = response.text;
+    const resultText = response.choices[0]?.message?.content;
     if (!resultText) {
-      throw new Error("No content received from Gemini API during iteration");
+      throw new Error("No content received from Groq API during iteration");
     }
 
     const parsed: ExtensionOutput = JSON.parse(resultText);
-    if (parsed.files && Array.isArray(parsed.files)) {
+    // Ensure files is always an array
+    if (!parsed.files || !Array.isArray(parsed.files)) {
+      parsed.files = [];
+    } else {
       const seen = new Set<string>();
       parsed.files = parsed.files.filter((file) => {
         if (!file.path) return false;
@@ -274,7 +213,7 @@ Please return the fully updated complete set of files. Ensure every file is full
     }
     return parsed;
   } catch (err: any) {
-    console.error("Error iterating extension via Gemini Service:", err);
+    console.error("Error iterating extension via Groq Service:", err);
     throw err;
   }
 }
