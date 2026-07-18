@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import JSZip from "jszip";
 import { TEMPLATES } from "../data/templates";
 import { TemplateItem, ExtensionProject, ExtensionFile, ChatMessage, ExtensionRevision } from "../types";
+import { Zap, Lightbulb, Code } from "lucide-react";
 
 interface GeneratePageProps {
   currentProject: ExtensionProject | null;
@@ -624,6 +625,7 @@ export default function GeneratePage({
                 className="flex items-center gap-1.5 rounded-xl border border-purple-200 bg-purple-50/60 px-4 py-2 text-xs font-bold text-purple-700 dark:border-purple-500/20 dark:bg-purple-950/40 dark:text-purple-300 transition-all"
                 id="blueprints-modal-trigger"
               >
+                <Zap className="h-4 w-4" />
                 <span>Blueprints</span>
               </button>
             </div>
@@ -651,30 +653,33 @@ export default function GeneratePage({
 
               {/* Suggestions pills */}
               <div className="space-y-2">
-                <span className="text-[11px] font-extrabold uppercase tracking-widest text-zinc-400">
-                  Try these ideas:
-                </span>
+                <div className="flex items-center gap-2">
+                  <Lightbulb className="h-4 w-4 text-zinc-400" />
+                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-zinc-400">
+                    Try these ideas:
+                  </span>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => handleSuggestionClick("Create a YouTube video speed controller popup containing a slider range between 0.1x and 4.0x, applying rate changes in real time.")}
+                    onClick={() => handleSuggestionClick("Block all ads on YouTube")}
                     className="chip-pill rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 hover:border-purple-400/50 hover:bg-purple-50/40 dark:hover:bg-purple-950/30 dark:hover:text-purple-300 transition-colors text-left"
                   >
-                    YouTube Speed Controller
+                    Block all ads on YouTube
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleSuggestionClick("Create a password strongness evaluator extension. Provide entropy score check and a random secure password builder with custom checkboxes.")}
+                    onClick={() => handleSuggestionClick("Add a dark mode to any website")}
                     className="chip-pill rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 hover:border-purple-400/50 hover:bg-purple-50/40 dark:hover:bg-purple-950/30 dark:hover:text-purple-300 transition-colors text-left"
                   >
-                    Password Helper & Check
+                    Add a dark mode to any website
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleSuggestionClick("Create a dark-mode website toggler widget. Provide custom filter controls (contrast, brightness) to adjust view settings.")}
+                    onClick={() => handleSuggestionClick("Show word count on any page")}
                     className="chip-pill rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 hover:border-purple-400/50 hover:bg-purple-50/40 dark:hover:bg-purple-950/30 dark:hover:text-purple-300 transition-colors text-left"
                   >
-                    Eyecare Filter Widget
+                    Show word count on any page
                   </button>
                 </div>
               </div>
@@ -682,7 +687,7 @@ export default function GeneratePage({
               {/* Advanced Parameter toggles */}
               <div className="border-t border-zinc-100 dark:border-zinc-800/80 pt-6 space-y-4">
                 <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  <span>Advanced Features & Hooks</span>
+                  <span>Advanced Features</span>
                 </span>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -695,8 +700,7 @@ export default function GeneratePage({
                       className="mt-0.5 rounded border-zinc-300 text-purple-600 outline-none"
                     />
                     <div>
-                      <span className="block text-xs font-bold text-zinc-800 dark:text-white">Monetization Support</span>
-                      <span className="block text-[10px] text-zinc-400 mt-0.5">Buy Me a Coffee Link</span>
+                      <span className="block text-xs font-bold text-zinc-800 dark:text-white">Monetization (Add 'Buy me a Coffee')</span>
                     </div>
                   </label>
 
@@ -709,8 +713,7 @@ export default function GeneratePage({
                       className="mt-0.5 rounded border-zinc-300 text-purple-600 outline-none"
                     />
                     <div>
-                      <span className="block text-xs font-bold text-zinc-800 dark:text-white">API Webhook Hook</span>
-                      <span className="block text-[10px] text-zinc-400 mt-0.5">Save webhook URL & logs</span>
+                      <span className="block text-xs font-bold text-zinc-800 dark:text-white">API Webhook Integration (e.g. Zapier, Discord)</span>
                     </div>
                   </label>
 
@@ -723,8 +726,7 @@ export default function GeneratePage({
                       className="mt-0.5 rounded border-zinc-300 text-purple-600 outline-none"
                     />
                     <div>
-                      <span className="block text-xs font-bold text-zinc-800 dark:text-white">Auto-Translation</span>
-                      <span className="block text-[10px] text-zinc-400 mt-0.5">Structured i18n variables</span>
+                      <span className="block text-xs font-bold text-zinc-800 dark:text-white">Auto-Translation (i18n Support)</span>
                     </div>
                   </label>
                 </div>
@@ -732,9 +734,9 @@ export default function GeneratePage({
 
               {/* Error Banner */}
               {errorMsg && (
-                <div className="error-banner flex items-start gap-3 rounded-xl border border-red-300/60 bg-red-50 px-4 py-3 text-xs text-red-700 dark:border-red-800/50 dark:bg-red-950/40 dark:text-red-400">
+                <div className="flex items-start gap-3 rounded-xl border border-red-300/60 bg-red-50 px-4 py-3 text-xs text-red-700 dark:border-red-800/50 dark:bg-red-950/40 dark:text-red-400">
                   <span className="font-black shrink-0">⚠</span>
-                  <span className="flex-1">{errorMsg}</span>
+                  <span className="flex-1 break-words">{errorMsg}</span>
                   <button
                     type="button"
                     onClick={() => setErrorMsg(null)}
@@ -749,13 +751,13 @@ export default function GeneratePage({
               <button
                 type="submit"
                 disabled={!prompt.trim()}
-                className={`btn-gradient flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-bold text-white shadow-lg transition-all ${
-                  prompt.trim()
-                    ? "bg-gradient-to-r from-purple-600 to-indigo-600 shadow-indigo-500/20"
-                    : "bg-zinc-200 dark:bg-zinc-800 text-zinc-400 !transform-none !shadow-none cursor-not-allowed"
-                }`}
+                className={`btn-gradient flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-bold text-white shadow-lg transition-all ${prompt.trim()
+                  ? "bg-gradient-to-r from-purple-600 to-indigo-600 shadow-indigo-500/20"
+                  : "bg-zinc-200 dark:bg-zinc-800 text-zinc-400 !transform-none !shadow-none cursor-not-allowed"
+                  }`}
                 id="prompt-submit-btn"
               >
+                <Zap className="h-4 w-4" />
                 <span>Generate Extension</span>
               </button>
             </form>
@@ -764,16 +766,20 @@ export default function GeneratePage({
           {/* Right panel: empty Canvas ready (5cols) */}
           <div className="lg:col-span-5 flex flex-col justify-center items-center text-center p-8 rounded-3xl border border-zinc-200/80 bg-zinc-50/30 dark:border-zinc-800 dark:bg-zinc-950/25 relative overflow-hidden min-h-[300px]">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(124,58,237,0.02),transparent_60%)]" />
+            <div className="mb-4">
+              <Code className="h-16 w-16 text-purple-500 dark:text-purple-400" />
+            </div>
             <h2 className="text-lg font-bold text-zinc-900 dark:text-white">AI Canvas Ready</h2>
             <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400 max-w-xs leading-relaxed">
-              Once you type down your idea and click <b>Generate</b>, the workspace will compile here with files, live visual preview interactive sandbox, and AI Copilot revisions!
+              Describe your extension in the prompt box, and watch the AI generate your complete codebase here in real-time.
             </p>
             <button
               onClick={() => setBlueprintsOpen(true)}
-              className="mt-4 text-xs font-bold text-purple-600 dark:text-purple-400"
+              className="mt-4 flex items-center gap-2 rounded-xl border border-purple-200 bg-purple-50/60 px-4 py-2 text-xs font-bold text-purple-700 dark:border-purple-500/20 dark:bg-purple-950/40 dark:text-purple-300 transition-all"
               id="prompt-starter-blueprint"
             >
-              <span>Start from a Blueprint</span>
+              <Zap className="h-4 w-4" />
+              <span>Or start from a Blueprint</span>
             </button>
           </div>
         </div>
@@ -827,16 +833,14 @@ export default function GeneratePage({
                 {chatMessages.map((msg) => (
                   <div
                     key={msg.id}
-                    className={`flex flex-col max-w-[85%] ${
-                      msg.sender === "user" ? "ml-auto items-end" : "mr-auto items-start"
-                    }`}
+                    className={`flex flex-col max-w-[85%] ${msg.sender === "user" ? "ml-auto items-end" : "mr-auto items-start"
+                      }`}
                   >
                     <div
-                      className={`rounded-2xl px-3.5 py-2.5 text-xs ${
-                        msg.sender === "user"
-                          ? "bg-purple-600 text-white font-medium rounded-tr-none shadow-sm"
-                          : "bg-zinc-100 text-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 rounded-tl-none border border-zinc-200/50 dark:border-zinc-800/60"
-                      }`}
+                      className={`rounded-2xl px-3.5 py-2.5 text-xs ${msg.sender === "user"
+                        ? "bg-purple-600 text-white font-medium rounded-tr-none shadow-sm"
+                        : "bg-zinc-100 text-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 rounded-tl-none border border-zinc-200/50 dark:border-zinc-800/60"
+                        }`}
                     >
                       {msg.text}
                     </div>
@@ -895,11 +899,10 @@ export default function GeneratePage({
                 <button
                   type="submit"
                   disabled={!copilotInput.trim() || copilotLoading}
-                  className={`flex h-8 px-3.5 items-center justify-center rounded-xl text-xs font-bold text-white ${
-                    copilotInput.trim() && !copilotLoading
-                      ? "bg-purple-600"
-                      : "bg-zinc-200 dark:bg-zinc-850 text-zinc-400"
-                  }`}
+                  className={`flex h-8 px-3.5 items-center justify-center rounded-xl text-xs font-bold text-white ${copilotInput.trim() && !copilotLoading
+                    ? "bg-purple-600"
+                    : "bg-zinc-200 dark:bg-zinc-850 text-zinc-400"
+                    }`}
                   id="copilot-submit-btn"
                 >
                   <span>Send</span>
@@ -965,11 +968,10 @@ export default function GeneratePage({
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id as any)}
-                    className={`border-b-2 px-4 py-3.5 text-xs font-bold tracking-tight transition-all whitespace-nowrap ${
-                      isActive
-                        ? "border-purple-600 text-purple-600 dark:border-purple-400 dark:text-purple-400"
-                        : "border-transparent text-zinc-500 dark:text-zinc-400"
-                    }`}
+                    className={`border-b-2 px-4 py-3.5 text-xs font-bold tracking-tight transition-all whitespace-nowrap ${isActive
+                      ? "border-purple-600 text-purple-600 dark:border-purple-400 dark:text-purple-400"
+                      : "border-transparent text-zinc-500 dark:text-zinc-400"
+                      }`}
                   >
                     <span>{tab.label}</span>
                   </button>
@@ -987,33 +989,30 @@ export default function GeneratePage({
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => setDeviceMode("popup")}
-                        className={`rounded-lg px-2.5 py-1 text-[10px] font-bold ${
-                          deviceMode === "popup"
-                            ? "bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-400"
-                            : "text-zinc-500"
-                        }`}
+                        className={`rounded-lg px-2.5 py-1 text-[10px] font-bold ${deviceMode === "popup"
+                          ? "bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-400"
+                          : "text-zinc-500"
+                          }`}
                         title="Popup width: 320px"
                       >
                         <span>Popup View</span>
                       </button>
                       <button
                         onClick={() => setDeviceMode("tablet")}
-                        className={`rounded-lg px-2.5 py-1 text-[10px] font-bold ${
-                          deviceMode === "tablet"
-                            ? "bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-400"
-                            : "text-zinc-500"
-                        }`}
+                        className={`rounded-lg px-2.5 py-1 text-[10px] font-bold ${deviceMode === "tablet"
+                          ? "bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-400"
+                          : "text-zinc-500"
+                          }`}
                         title="Tablet width: 480px"
                       >
                         <span>Tablet View</span>
                       </button>
                       <button
                         onClick={() => setDeviceMode("full")}
-                        className={`rounded-lg px-2.5 py-1 text-[10px] font-bold ${
-                          deviceMode === "full"
-                            ? "bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-400"
-                            : "text-zinc-500"
-                        }`}
+                        className={`rounded-lg px-2.5 py-1 text-[10px] font-bold ${deviceMode === "full"
+                          ? "bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-400"
+                          : "text-zinc-500"
+                          }`}
                         title="Full Width: 100%"
                       >
                         <span>Full Width</span>
@@ -1029,9 +1028,8 @@ export default function GeneratePage({
 
                   {/* Simulated Chrome Browser Box */}
                   <div
-                    className={`mx-auto rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-md bg-white dark:bg-zinc-950 transition-all duration-300 ${
-                      deviceMode === "popup" ? "max-w-[320px]" : deviceMode === "tablet" ? "max-w-[480px]" : "w-full"
-                    }`}
+                    className={`mx-auto rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-md bg-white dark:bg-zinc-950 transition-all duration-300 ${deviceMode === "popup" ? "max-w-[320px]" : deviceMode === "tablet" ? "max-w-[480px]" : "w-full"
+                      }`}
                   >
                     {/* Browser top-bar */}
                     <div className="flex items-center justify-between px-4 py-2 bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-850">
@@ -1086,11 +1084,10 @@ export default function GeneratePage({
                           <button
                             key={file.path}
                             onClick={() => setSelectedFilePath(file.path)}
-                            className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs text-left font-mono truncate transition-all ${
-                              isSelected
-                                ? "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-400 font-semibold"
-                                : "text-zinc-600 dark:text-zinc-400"
-                            }`}
+                            className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs text-left font-mono truncate transition-all ${isSelected
+                              ? "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-400 font-semibold"
+                              : "text-zinc-600 dark:text-zinc-400"
+                              }`}
                           >
                             <span>{file.path}</span>
                           </button>
@@ -1266,13 +1263,12 @@ export default function GeneratePage({
                     {runSecurityScan().map((alert) => (
                       <div
                         key={alert.id}
-                        className={`flex flex-col gap-1.5 rounded-xl border p-4 text-xs ${
-                          alert.status === "pass"
-                            ? "border-emerald-100 bg-emerald-50/30 text-emerald-700 dark:border-emerald-950/40 dark:bg-emerald-950/15 dark:text-emerald-400"
-                            : alert.status === "warn"
+                        className={`flex flex-col gap-1.5 rounded-xl border p-4 text-xs ${alert.status === "pass"
+                          ? "border-emerald-100 bg-emerald-50/30 text-emerald-700 dark:border-emerald-950/40 dark:bg-emerald-950/15 dark:text-emerald-400"
+                          : alert.status === "warn"
                             ? "border-rose-100 bg-rose-50/30 text-rose-700 dark:border-rose-950/40 dark:bg-rose-950/15 dark:text-rose-400"
                             : "border-indigo-100 bg-indigo-50/30 text-indigo-700 dark:border-indigo-950/40 dark:bg-indigo-950/15 dark:text-indigo-400"
-                        }`}
+                          }`}
                       >
                         <div>
                           <span className="inline-block rounded-md px-2 py-0.5 text-[9px] font-extrabold uppercase mb-1.5 tracking-wider bg-white/50 dark:bg-black/20">
@@ -1297,7 +1293,7 @@ export default function GeneratePage({
       {blueprintsOpen && (
         <div className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-xs">
           <div className="relative w-full max-w-4xl max-h-[85vh] flex flex-col justify-between rounded-3xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 overflow-hidden">
-            
+
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 dark:border-zinc-850">
               <div>

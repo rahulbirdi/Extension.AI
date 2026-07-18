@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 // Models to try in order when one is unavailable
-const MODEL_CASCADE = ["gemini-2.5-flash", "gemini-2.0-flash"];
+const MODEL_CASCADE = ["gemini-2.5-flash"];
 
 // Retry helper: retries fn up to maxRetries times on 503/UNAVAILABLE errors
 async function withRetry<T>(fn: () => Promise<T>, maxRetries = 2, baseDelayMs = 1500): Promise<T> {

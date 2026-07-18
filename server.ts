@@ -4,7 +4,7 @@ import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 import { generateExtension, iterateExtension } from "./geminiService.js";
 
-dotenv.config();
+dotenv.config({ path: '.env.local' });
 
 const app = express();
 const PORT = 3000;
@@ -80,3 +80,18 @@ async function startServer() {
 }
 
 startServer();
+
+
+// import Groq from "groq-sdk";
+
+// const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+
+// // Inside your generation function, replace the old Gemini fetch with this:
+// const chatCompletion = await groq.chat.completions.create({
+//   messages: [
+//     { role: "user", content: "Write a chrome extension for: " + userPrompt }
+//   ],
+//   model: "llama-3.3-70b-versatile",
+// });
+
+// const generatedCode = chatCompletion.choices[0].message.content;
