@@ -65,17 +65,20 @@ export default function GeneratePage({
   const handleGenerate = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!prompt.trim()) return;
-
+    
     setLoading(true);
     setGenerationStep(1);
+    setStatusText("Analyzing requirements and structure...");
 
     try {
       // Step 1: Analyzing Intent
       setGenerationStep(1);
+      setStatusText("Analyzing requirements and structure...");
       await new Promise(resolve => setTimeout(resolve, 800));
 
       // Step 2: Writing Manifest V3
       setGenerationStep(2);
+      setStatusText("Drafting Manifest V3 config file...");
       const response = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -89,6 +92,7 @@ export default function GeneratePage({
 
       // Step 3: Generating Scripts
       setGenerationStep(3);
+      setStatusText("Assembling popup.js interactivity script...");
       await new Promise(resolve => setTimeout(resolve, 600));
 
       const data = await response.json();
@@ -96,10 +100,12 @@ export default function GeneratePage({
 
       // Step 4: Creating Assets
       setGenerationStep(4);
+      setStatusText("Designing popup.html layout and buttons...");
       await new Promise(resolve => setTimeout(resolve, 500));
 
       // Step 5: Packaging ZIP
       setGenerationStep(5);
+      setStatusText("Validating generated files...");
       await new Promise(resolve => setTimeout(resolve, 400));
 
       // Create new extension project
@@ -140,6 +146,7 @@ export default function GeneratePage({
     } finally {
       setLoading(false);
       setGenerationStep(1);
+      setStatusText("Validating generated files...");
     }
   };
 
@@ -503,7 +510,7 @@ export default function GeneratePage({
       {/* Dynamic Loader Overlay */}
       {loading && (
         <div className="fixed inset-0 z-100 flex items-center justify-center bg-zinc-950/95 p-6 backdrop-blur-md">
-          <GenerationProgress currentStep={generationStep} statusText={loadingMessage} />
+          <GenerationProgress currentStep={generationStep} statusText={statusText} />
         </div>
       )}
 
