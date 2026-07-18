@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧩 Extensio.ai
+# 🧩 AI.Extensio
 
 **Build, preview, and package Chrome extensions with plain English.**
 
