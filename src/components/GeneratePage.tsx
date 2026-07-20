@@ -32,7 +32,7 @@ export default function GeneratePage({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [generationStep, setGenerationStep] = useState(1);
   const [statusText, setStatusText] = useState("Validating generated files...");
-  const [activeTab, setActiveTab] = useState<"code" | "preview" | "diff" | "history" | "assets" | "security" | "fixbug">("preview");
+  const [activeTab, setActiveTab] = useState<"code" | "preview" | "diff" | "history" | "assets" | "security" | "fixBug">("preview");
   const [selectedFilePath, setSelectedFilePath] = useState<string>("manifest.json");
   const [deviceMode, setDeviceMode] = useState<"popup" | "tablet" | "full">("popup");
 
@@ -545,20 +545,16 @@ export default function GeneratePage({
               <div className="relative">
                 <textarea
                   value={prompt}
-                  onChange={(e) => setPrompt(e.target.value)}
+                  onChange={(e) => {
+                    setPrompt(e.target.value);
+                    e.target.style.height = 'auto';
+                    e.target.style.height = e.target.scrollHeight + 'px';
+                  }}
                   placeholder="Describe your Chrome extension (e.g. A Pomodoro focus timer that displays progress in a beautifully themed popup and keeps stats of completed intervals)..."
-                  className="block h-44 w-full rounded-xl border border-zinc-200 bg-zinc-50/50 p-4 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-purple-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-purple-500 transition-colors resize-none"
+                  className="block min-h-[100px] w-full rounded-xl border border-zinc-200 bg-zinc-50/50 p-4 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-purple-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-purple-500 transition-colors resize-none overflow-hidden"
                   id="main-prompt-input"
+                  style={{ height: '100px' }}
                 />
-                <button
-                  type="button"
-                  onClick={() => setBlueprintsOpen(true)}
-                  className="absolute bottom-3.5 right-3.5 text-zinc-400 font-bold text-xs"
-                  title="Starter Blueprints"
-                  id="prompt-clock-btn"
-                >
-                  <span>[Blueprints]</span>
-                </button>
               </div>
 
               {/* Suggestions pills */}
@@ -591,54 +587,6 @@ export default function GeneratePage({
                   >
                     Show word count on any page
                   </button>
-                </div>
-              </div>
-
-              {/* Advanced Parameter toggles */}
-              <div className="border-t border-zinc-100 dark:border-zinc-800/80 pt-6 space-y-4">
-                <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  <span>Advanced Features</span>
-                </span>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  {/* Toggle 1: Monetization */}
-                  <label className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50/20 p-3.5 dark:border-zinc-800 dark:bg-zinc-950/20 select-none">
-                    <input
-                      type="checkbox"
-                      checked={advancedFeatures.monetization}
-                      onChange={(e) => setAdvancedFeatures({ ...advancedFeatures, monetization: e.target.checked })}
-                      className="mt-0.5 rounded border-zinc-300 text-purple-600 outline-none"
-                    />
-                    <div>
-                      <span className="block text-xs font-bold text-zinc-800 dark:text-white">Monetization (Add 'Buy me a Coffee')</span>
-                    </div>
-                  </label>
-
-                  {/* Toggle 2: Webhook */}
-                  <label className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50/20 p-3.5 dark:border-zinc-800 dark:bg-zinc-950/20 select-none">
-                    <input
-                      type="checkbox"
-                      checked={advancedFeatures.webhook}
-                      onChange={(e) => setAdvancedFeatures({ ...advancedFeatures, webhook: e.target.checked })}
-                      className="mt-0.5 rounded border-zinc-300 text-purple-600 outline-none"
-                    />
-                    <div>
-                      <span className="block text-xs font-bold text-zinc-800 dark:text-white">API Webhook Integration (e.g. Zapier, Discord)</span>
-                    </div>
-                  </label>
-
-                  {/* Toggle 3: Auto-Translate */}
-                  <label className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50/20 p-3.5 dark:border-zinc-800 dark:bg-zinc-950/20 select-none">
-                    <input
-                      type="checkbox"
-                      checked={advancedFeatures.translation}
-                      onChange={(e) => setAdvancedFeatures({ ...advancedFeatures, translation: e.target.checked })}
-                      className="mt-0.5 rounded border-zinc-300 text-purple-600 outline-none"
-                    />
-                    <div>
-                      <span className="block text-xs font-bold text-zinc-800 dark:text-white">Auto-Translation (i18n Support)</span>
-                    </div>
-                  </label>
                 </div>
               </div>
 
@@ -866,12 +814,13 @@ export default function GeneratePage({
             {/* Tab selector */}
             <div className="flex border-b border-zinc-100 dark:border-zinc-800/80 overflow-x-auto bg-zinc-50/30 dark:bg-zinc-950/10">
               {[
-                { id: "preview", label: "Live Preview" },
-                { id: "code", label: "Code Editor" },
-                { id: "diff", label: "Diff Changes" },
-                { id: "history", label: "History Timeline" },
-                { id: "assets", label: "Assets Selector" },
-                { id: "security", label: "Security scan" },
+                { id: "code", label: "Code", description: "View, edit, and explore the actual source code files (like manifest.json, JavaScript, and HTML) generated by the AI for your extension." },
+                { id: "preview", label: "Preview", description: "See a live, interactive simulation or visual representation of how your extension's popup or interface will look to users." },
+                { id: "diff", label: "Diff", description: "Compare changes between the current version of your extension's code and a previous version to see exactly what was modified." },
+                { id: "history", label: "History", description: "Access a chronological log of past generations, prompts, and iterations of your extension so you can restore or reference older versions." },
+                { id: "assets", label: "Assets", description: "Manage the static files used by your extension, such as icons, images, or custom stylesheets." },
+                { id: "security", label: "Security", description: "Review automated safety checks or permission analyses to ensure your extension follows Chrome Web Store security guidelines and doesn't request unnecessary user data." },
+                { id: "fixBug", label: "Fix Bug", description: "An AI-powered debugging console where you can paste error messages from your Chrome developer logs, allowing the system to automatically analyze and patch the broken code." },
               ].map((tab) => {
                 const isActive = activeTab === tab.id;
                 return (
@@ -1194,79 +1143,100 @@ export default function GeneratePage({
                   </div>
                 </div>
               )}
-            </div>
-          </div>
-        </div>
-      )}
 
-      {/* STARTER BLUEPRINTS MODAL OVERLAY */}
-      {blueprintsOpen && (
-        <div className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-xs">
-          <div className="relative w-full max-w-4xl max-h-[85vh] flex flex-col justify-between rounded-3xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 overflow-hidden">
-
-            {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 dark:border-zinc-850">
-              <div>
-                <h2 className="text-lg font-extrabold text-zinc-900 dark:text-white uppercase tracking-wider">
-                  Starter Blueprints
-                </h2>
-                <p className="text-xs text-zinc-400 mt-0.5">
-                  Select a pre-configured template as your prompt seed foundation.
-                </p>
-              </div>
-              <button
-                onClick={() => setBlueprintsOpen(false)}
-                className="rounded-lg px-2.5 py-1 text-xs font-bold text-zinc-400"
-                id="close-blueprints-modal"
-              >
-                Close
-              </button>
-            </div>
-
-            {/* Scrollable blueprint grid */}
-            <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 gap-4 sm:grid-cols-2 scrollbar-thin">
-              {TEMPLATES.map((tpl) => (
-                <div
-                  key={tpl.id}
-                  onClick={() => handleUseBlueprint(tpl)}
-                  className="flex flex-col justify-between p-4 rounded-2xl border border-zinc-100 bg-zinc-50/50 dark:border-zinc-800/80 dark:bg-zinc-950/40 transition-all"
-                >
-                  <div>
-                    <div className="flex items-start justify-between">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wide text-purple-600 dark:text-purple-400">
-                        {tpl.category}
-                      </span>
-                      <span className="text-[9px] font-bold text-zinc-400 bg-white border border-zinc-100 px-2 py-0.5 rounded-full dark:bg-zinc-900 dark:border-zinc-800">
-                        {tpl.difficulty}
-                      </span>
-                    </div>
-                    <h3 className="text-xs font-extrabold text-zinc-900 dark:text-white mt-2">
-                      {tpl.title}
-                    </h3>
-                    <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1 line-clamp-2 leading-relaxed">
-                      {tpl.description}
-                    </p>
+              {/* TAB 7: FIX BUG (AI Debugging Console) */}
+              {activeTab === "fixBug" && (
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+                    <span>AI-Powered Bug Fixing</span>
                   </div>
-                  <div className="flex items-center justify-end mt-4 text-[10px] font-bold text-purple-600 dark:text-purple-400">
-                    <span>Select Blueprint</span>
+
+                  <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-3 leading-relaxed">
+                      Paste error messages from your Chrome developer logs below. The AI will analyze the error and automatically patch the broken code.
+                    </p>
+                    <textarea
+                      placeholder="Paste your error message here..."
+                      className="w-full h-32 rounded-lg border border-zinc-300 bg-zinc-50 p-3 text-xs text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-purple-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-purple-500 resize-none"
+                    />
+                    <button className="mt-3 rounded-lg bg-purple-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-purple-700">
+                      Analyze & Fix
+                    </button>
                   </div>
                 </div>
-              ))}
+              )}
             </div>
-
-            {/* Footer */}
-            <div className="px-6 py-4 border-t border-zinc-100 dark:border-zinc-850 bg-zinc-50/50 dark:bg-zinc-950/20 text-right">
-              <button
-                onClick={() => setBlueprintsOpen(false)}
-                className="rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
-              >
-                Close
-              </button>
-            </div>
-
           </div>
-        </div>
-      )}
-    </div>
-  );
+              )}
+
+          {/* STARTER BLUEPRINTS MODAL OVERLAY */}
+          {blueprintsOpen && (
+            <div className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-xs">
+              <div className="relative w-full max-w-4xl max-h-[85vh] flex flex-col justify-between rounded-3xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 overflow-hidden">
+
+                {/* Header */}
+                <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 dark:border-zinc-850">
+                  <div>
+                    <h2 className="text-lg font-extrabold text-zinc-900 dark:text-white uppercase tracking-wider">
+                      Starter Blueprints
+                    </h2>
+                    <p className="text-xs text-zinc-400 mt-0.5">
+                      Select a pre-configured template as your prompt seed foundation.
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => setBlueprintsOpen(false)}
+                    className="rounded-lg px-2.5 py-1 text-xs font-bold text-zinc-400"
+                    id="close-blueprints-modal"
+                  >
+                    Close
+                  </button>
+                </div>
+
+                {/* Scrollable blueprint grid */}
+                <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 gap-4 sm:grid-cols-2 scrollbar-thin">
+                  {TEMPLATES.map((tpl) => (
+                    <div
+                      key={tpl.id}
+                      onClick={() => handleUseBlueprint(tpl)}
+                      className="flex flex-col justify-between p-4 rounded-2xl border border-zinc-100 bg-zinc-50/50 dark:border-zinc-800/80 dark:bg-zinc-950/40 transition-all"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between">
+                          <span className="text-[10px] font-extrabold uppercase tracking-wide text-purple-600 dark:text-purple-400">
+                            {tpl.category}
+                          </span>
+                          <span className="text-[9px] font-bold text-zinc-400 bg-white border border-zinc-100 px-2 py-0.5 rounded-full dark:bg-zinc-900 dark:border-zinc-800">
+                            {tpl.difficulty}
+                          </span>
+                        </div>
+                        <h3 className="text-xs font-extrabold text-zinc-900 dark:text-white mt-2">
+                          {tpl.title}
+                        </h3>
+                        <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-1 line-clamp-2 leading-relaxed">
+                          {tpl.description}
+                        </p>
+                      </div>
+                      <div className="flex items-center justify-end mt-4 text-[10px] font-bold text-purple-600 dark:text-purple-400">
+                        <span>Select Blueprint</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Footer */}
+                <div className="px-6 py-4 border-t border-zinc-100 dark:border-zinc-850 bg-zinc-50/50 dark:bg-zinc-950/20 text-right">
+                  <button
+                    onClick={() => setBlueprintsOpen(false)}
+                    className="rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                  >
+                    Close
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          )}
+        </div >
+      );
 }

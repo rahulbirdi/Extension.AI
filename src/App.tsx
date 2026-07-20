@@ -57,28 +57,8 @@ export default function App() {
     return [];
   });
 
-  // Current active extension in builder
-  const [currentProject, setCurrentProject] = useState<ExtensionProject | null>(() => {
-    const saved = localStorage.getItem("ext_current_project");
-    if (saved) {
-      try {
-        const proj = JSON.parse(saved);
-        if (proj && Array.isArray(proj.files)) {
-          const seen = new Set<string>();
-          proj.files = proj.files.filter((file: any) => {
-            if (!file.path) return false;
-            if (seen.has(file.path)) return false;
-            seen.add(file.path);
-            return true;
-          });
-        }
-        return proj;
-      } catch (e) {
-        return null;
-      }
-    }
-    return null;
-  });
+  // Current active extension in builder (not persisted on refresh)
+  const [currentProject, setCurrentProject] = useState<ExtensionProject | null>(null);
 
   // Synchronize Theme Class on HTML Document
   useEffect(() => {
@@ -103,13 +83,12 @@ export default function App() {
     localStorage.setItem("ext_projects", JSON.stringify(myExtensions));
   }, [myExtensions]);
 
+  // Clear currentProject when leaving generate view (on refresh or navigation)
   useEffect(() => {
-    if (currentProject) {
-      localStorage.setItem("ext_current_project", JSON.stringify(currentProject));
-    } else {
-      localStorage.removeItem("ext_current_project");
+    if (currentView !== "generate" && currentProject) {
+      setCurrentProject(null);
     }
-  }, [currentProject]);
+  }, [currentView]);
 
   // Auth Operations
   const handleAuthSuccess = (newUser: User) => {
