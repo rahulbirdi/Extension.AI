@@ -20,7 +20,7 @@ export default function GenerationProgress({
   return (
     <div className="flex flex-col items-center justify-center p-8 space-y-6">
       {/* Steps */}
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col md:flex-row items-center gap-4 md:gap-4">
         {steps.map((step, index) => {
           const isCompleted = step.id < currentStep;
           const isActive = step.id === currentStep;
@@ -28,10 +28,10 @@ export default function GenerationProgress({
 
           return (
             <React.Fragment key={step.id}>
-              <div className="flex flex-col items-center gap-2">
+              <div className="flex flex-col items-center gap-2 text-center">
                 {/* Icon */}
                 <div
-                  className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all ${
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 transition-all ${
                     isCompleted
                       ? "border-green-500 bg-green-50 text-green-600 dark:bg-green-950/30 dark:text-green-400"
                       : isActive
@@ -103,7 +103,7 @@ export default function GenerationProgress({
               {/* Connector line */}
               {index < steps.length - 1 && (
                 <div
-                  className={`h-0.5 w-8 transition-all ${
+                  className={`w-0.5 h-6 md:h-0.5 md:w-8 transition-all ${
                     step.id < currentStep
                       ? "bg-green-500"
                       : step.id === currentStep
