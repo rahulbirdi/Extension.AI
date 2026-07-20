@@ -49,7 +49,7 @@ export default function AuthPages({ initialMode, onAuthSuccess, setView }: AuthP
   };
 
   const autofillDemo = () => {
-    setEmail("dev@extensio.ai");
+    setEmail("dev@manifestai.app");
     setPassword("password123");
     setName("Chrome Builder");
   };
@@ -63,8 +63,11 @@ export default function AuthPages({ initialMode, onAuthSuccess, setView }: AuthP
       <div className="w-full max-w-md space-y-8 rounded-3xl border border-zinc-200 bg-white p-8 shadow-xl dark:border-zinc-800/80 dark:bg-zinc-900/60 backdrop-blur-md">
         {/* Branding header */}
         <div className="flex flex-col items-center">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-black text-sm shadow-xs mb-3">
-            E
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 shadow-xs mb-3">
+            {/* ManifestAI icon — lightning bolt */}
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
           </div>
           <h2 className="text-center text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
             {mode === "signup" ? (
@@ -78,7 +81,7 @@ export default function AuthPages({ initialMode, onAuthSuccess, setView }: AuthP
           <p className="mt-1.5 text-center text-xs text-zinc-500 dark:text-zinc-400">
             {mode === "signup"
               ? "Start building Chrome extensions with AI."
-              : "Sign in to your Extensio.ai account."}
+              : "Sign in to your ManifestAI account."}
           </p>
         </div>
 

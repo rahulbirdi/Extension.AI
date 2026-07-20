@@ -1,5 +1,5 @@
 {
-  "name": "Extensio.ai",
+  "name": "ManifestAI",
   "description": "An AI-powered platform to generate, edit, preview, and download custom Chrome Extensions directly in your browser using natural language.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

@@ -291,7 +291,7 @@ export default function App() {
       <footer className="border-t border-zinc-200/50 bg-white py-8 text-center text-xs text-zinc-400 dark:border-zinc-800/50 dark:bg-zinc-950 transition-colors">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="font-semibold text-zinc-500 dark:text-zinc-400">
-            © 2026 Extensio.ai — AI Chrome Extension Generator. Build, preview, test, and pack chrome add-ons with words.
+            © 2026 ManifestAI — AI Chrome Extension Generator. Build, preview, test, and pack chrome add-ons with words.
           </p>
           <div className="mt-3 flex justify-center gap-4 text-[11px] font-medium text-zinc-500 dark:text-zinc-500">
             <a href="#" onClick={(e) => { e.preventDefault(); alert("Terms of Service info panel placeholder."); }} className="">Terms of Service</a>

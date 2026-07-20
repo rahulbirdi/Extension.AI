@@ -32,7 +32,7 @@ export default function Header({
           id="nav-logo"
         >
           <span className="font-sans text-lg font-bold tracking-tight text-zinc-900 dark:text-white">
-            Extensio<span className="text-purple-500">.ai</span>
+            Manifest<span className="text-purple-500">AI</span>
           </span>
         </div>
 

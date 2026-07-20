@@ -60,11 +60,13 @@ Desktop.ini
 *.swo
 
 # ── Package manager locks (keep one, ignore others)
-# Uncomment whichever you do NOT use:
-# yarn.lock
-# pnpm-lock.yaml
+# Since we use npm (package-lock.json), ignore others:
+yarn.lock
+pnpm-lock.yaml
 
 # ── Misc ──────────────────────────────────────────
 *.zip
 *.tgz
 *.tar.gz
+server.js
+.gemini
