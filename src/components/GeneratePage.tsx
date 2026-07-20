@@ -32,7 +32,7 @@ export default function GeneratePage({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [generationStep, setGenerationStep] = useState(1);
   const [statusText, setStatusText] = useState("Validating generated files...");
-  const [activeTab, setActiveTab] = useState<"code" | "preview" | "diff" | "history" | "assets" | "security">("preview");
+  const [activeTab, setActiveTab] = useState<"code" | "preview" | "diff" | "history" | "assets" | "security" | "fixbug">("preview");
   const [selectedFilePath, setSelectedFilePath] = useState<string>("manifest.json");
   const [deviceMode, setDeviceMode] = useState<"popup" | "tablet" | "full">("popup");
 
@@ -65,7 +65,7 @@ export default function GeneratePage({
   const handleGenerate = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!prompt.trim()) return;
-    
+
     setLoading(true);
     setGenerationStep(1);
     setStatusText("Analyzing requirements and structure...");

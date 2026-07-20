@@ -49,7 +49,7 @@ export default function DashboardPage({
           className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-500/20 self-start sm:self-center"
           id="dashboard-new-ext-btn"
         >
-          <span>[New] New Extension</span>
+          <span>New Extension</span>
         </button>
       </div>
 
