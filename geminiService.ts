@@ -85,7 +85,18 @@ CRITICAL ARCHITECTURE & FILE REQUIREMENTS:
    - Use safe cross-script messaging APIs (chrome.runtime.sendMessage / chrome.runtime.onMessage) if communicating between components.
    - Do NOT include truncated files or placeholders (e.g., "// TODO: implement later"). Every file must be fully functional and populated.
 
-Return your response strictly in the JSON format matching the schema provided. Do not wrap the JSON output in markdown block fences.`;
+Return your response strictly in the JSON format matching this EXACT schema:
+{
+  "name": "Extension Name",
+  "description": "Extension Description",
+  "files": [
+    {
+      "path": "filename",
+      "content": "file contents as a string"
+    }
+  ]
+}
+Do not wrap the JSON output in markdown block fences.`;
 
 // System Instruction for iterating on an existing extension
 const ITERATION_SYSTEM_INSTRUCTION = `You are a world-class expert Chrome Extension developer.
@@ -98,7 +109,18 @@ CRITICAL REQUIREMENTS:
 4. Verify MV3 compatibility and maintain secure code practices. No remote scripts, no unsafe-eval, no inline JS.
 5. Ensure all file contents are fully functional. No placeholders or "unmodified code goes here" comments.
 
-Return your response strictly in the JSON format matching the schema provided. Do not wrap the JSON output in markdown block fences.`;
+Return your response strictly in the JSON format matching this EXACT schema:
+{
+  "name": "Extension Name",
+  "description": "Extension Description",
+  "files": [
+    {
+      "path": "filename",
+      "content": "file contents as a string"
+    }
+  ]
+}
+Do not wrap the JSON output in markdown block fences.`;
 
 /**
  * Generate a brand new Chrome Extension using Groq
@@ -143,19 +165,39 @@ export async function generateExtension(
       throw new Error("No content received from Groq API");
     }
 
-    const parsed: ExtensionOutput = JSON.parse(resultText);
+    let cleanText = resultText.trim();
+    if (cleanText.startsWith("```json")) {
+      cleanText = cleanText.substring(7);
+    } else if (cleanText.startsWith("```")) {
+      cleanText = cleanText.substring(3);
+    }
+    if (cleanText.endsWith("```")) {
+      cleanText = cleanText.substring(0, cleanText.length - 3);
+    }
+    cleanText = cleanText.trim();
+
+    const parsed: ExtensionOutput = JSON.parse(cleanText);
     // Ensure files is always an array
     if (!parsed.files || !Array.isArray(parsed.files)) {
       parsed.files = [];
     } else {
       const seen = new Set<string>();
-      parsed.files = parsed.files.filter((file) => {
+      parsed.files = parsed.files.filter((file: any) => {
+        // map filename to path if LLM made a mistake
+        if (file.filename && !file.path) {
+          file.path = file.filename;
+        }
         if (!file.path) return false;
         if (seen.has(file.path)) return false;
         seen.add(file.path);
         return true;
       });
     }
+
+    if (parsed.files.length === 0) {
+      throw new Error("AI failed to generate any files. Please try a different prompt or try again.");
+    }
+    
     return parsed;
   } catch (err: any) {
     console.error("Error generating extension via Groq Service:", err);
@@ -198,19 +240,39 @@ Please return the fully updated complete set of files. Ensure every file is full
       throw new Error("No content received from Groq API during iteration");
     }
 
-    const parsed: ExtensionOutput = JSON.parse(resultText);
+    let cleanText = resultText.trim();
+    if (cleanText.startsWith("```json")) {
+      cleanText = cleanText.substring(7);
+    } else if (cleanText.startsWith("```")) {
+      cleanText = cleanText.substring(3);
+    }
+    if (cleanText.endsWith("```")) {
+      cleanText = cleanText.substring(0, cleanText.length - 3);
+    }
+    cleanText = cleanText.trim();
+
+    const parsed: ExtensionOutput = JSON.parse(cleanText);
     // Ensure files is always an array
     if (!parsed.files || !Array.isArray(parsed.files)) {
       parsed.files = [];
     } else {
       const seen = new Set<string>();
-      parsed.files = parsed.files.filter((file) => {
+      parsed.files = parsed.files.filter((file: any) => {
+        // map filename to path if LLM made a mistake
+        if (file.filename && !file.path) {
+          file.path = file.filename;
+        }
         if (!file.path) return false;
         if (seen.has(file.path)) return false;
         seen.add(file.path);
         return true;
       });
     }
+
+    if (parsed.files.length === 0) {
+      throw new Error("AI failed to modify any files. Please try a different prompt or try again.");
+    }
+
     return parsed;
   } catch (err: any) {
     console.error("Error iterating extension via Groq Service:", err);

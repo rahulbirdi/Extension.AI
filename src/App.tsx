@@ -127,6 +127,14 @@ export default function App() {
         // Trigger synthetic react update
         const event = new Event("input", { bubbles: true });
         textarea.dispatchEvent(event);
+
+        // Auto-trigger generation
+        setTimeout(() => {
+          const btn = document.getElementById("prompt-submit-btn") as HTMLButtonElement;
+          if (btn && !btn.disabled) {
+            btn.click();
+          }
+        }, 150);
       }
     }, 100);
   };

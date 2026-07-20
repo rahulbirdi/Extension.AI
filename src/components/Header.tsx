@@ -1,5 +1,6 @@
 import React from "react";
 import { User } from "../types";
+import { Menu, X } from "lucide-react";
 
 interface HeaderProps {
   currentView: string;
@@ -26,18 +27,13 @@ export default function Header({
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <div
-          className="flex items-center gap-2 transition-transform"
+          className="flex items-center gap-2 transition-transform cursor-pointer"
           onClick={() => setView("landing")}
           id="nav-logo"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-black text-sm shadow-xs">
-            E
-          </div>
-          {isDark && (
-            <span className="font-sans text-lg font-bold tracking-tight text-zinc-900 dark:text-white">
-              Extensio<span className="text-purple-500">.ai</span>
-            </span>
-          )}
+          <span className="font-sans text-lg font-bold tracking-tight text-zinc-900 dark:text-white">
+            Extensio<span className="text-purple-500">.ai</span>
+          </span>
         </div>
 
         {/* Desktop Navigation Links */}
@@ -194,7 +190,7 @@ export default function Header({
             id="mobile-hamburger-btn"
             title="Toggle Menu"
           >
-            {mobileMenuOpen ? "[Close]" : "[Menu]"}
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
