@@ -31,7 +31,7 @@ export default function Header({
           onClick={() => setView("landing")}
           id="nav-logo"
         >
-          <span className="font-sans text-lg font-bold tracking-tight text-zinc-900 dark:text-white">
+          <span className="font-sans text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
             Manifest<span className="text-emerald-500">AI</span>
           </span>
         </div>

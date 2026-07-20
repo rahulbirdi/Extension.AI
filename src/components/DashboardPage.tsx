@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { ExtensionProject } from "../types";
+import { Download, Zap, Trash2 } from "lucide-react";
 
 interface DashboardPageProps {
   extensions: ExtensionProject[];
@@ -127,34 +128,36 @@ export default function DashboardPage({
 
                 {/* Buttons Action Row */}
                 <div className="mt-5 flex items-center justify-between gap-2 border-t border-zinc-100 dark:border-zinc-800/50 pt-3.5">
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
                     {/* Iterate */}
                     <button
                       onClick={() => onSelectProject(ext)}
-                      className="flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 transition-colors"
+                      className="flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900"
                       title="Iterate Code Workspace"
                     >
-                      <span>[Iterate]</span>
+                      <Zap className="h-3.5 w-3.5" />
+                      <span className="hidden sm:inline">Iterate</span>
                     </button>
 
                     {/* Download ZIP */}
                     <button
                       onClick={() => onDownloadProject(ext)}
-                      className="flex items-center gap-1 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 px-3 py-1.5 text-xs font-bold text-white shadow-xs transition-colors"
+                      className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 px-3 py-1.5 text-xs font-bold text-white shadow-xs transition-colors hover:shadow-md"
                       title="Download Packaged .ZIP"
                     >
-                      <span>[ZIP]</span>
+                      <Download className="h-3.5 w-3.5" />
+                      <span className="hidden sm:inline">Download</span>
                     </button>
                   </div>
 
                   {/* Delete */}
                   <button
                     onClick={() => onDeleteProject(ext.id)}
-                    className="rounded-lg p-2 text-zinc-400 transition-colors"
+                    className="rounded-lg p-2 text-zinc-400 transition-colors hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20"
                     title="Delete Extension"
                     id={`delete-btn-${ext.id}`}
                   >
-                    <span>[Delete]</span>
+                    <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
               </div>
