@@ -105,7 +105,47 @@ npm run build
 npm start
 ```
 
-`npm run build` compiles the frontend with Vite and bundles the Express server into `dist/server.cjs`; `npm start` runs the production bundle.
+`npm run build` compiles the frontend with Vite; `npm start` runs the production preview server.
+
+## Deploy to Vercel
+
+### Prerequisites
+
+- [Vercel account](https://vercel.com/signup)
+- Project pushed to GitHub
+
+### Deployment Steps
+
+1. **Install Vercel CLI** (optional):
+   ```bash
+   npm install -g vercel
+   ```
+
+2. **Set environment variables in Vercel**:
+   - Go to your Vercel project dashboard
+   - Navigate to Settings → Environment Variables
+   - Add the following variables:
+     - `GEMINI_API_KEY`: Your Google Gemini API key
+     - `VITE_FIREBASE_API_KEY`: Your Firebase API key
+     - `VITE_FIREBASE_AUTH_DOMAIN`: Your Firebase auth domain
+     - `VITE_FIREBASE_PROJECT_ID`: Your Firebase project ID
+     - `VITE_FIREBASE_STORAGE_BUCKET`: Your Firebase storage bucket
+     - `VITE_FIREBASE_MESSAGING_SENDER_ID`: Your Firebase messaging sender ID
+     - `VITE_FIREBASE_APP_ID`: Your Firebase app ID
+     - `VITE_FIREBASE_MEASUREMENT_ID`: Your Firebase measurement ID
+
+3. **Deploy via Vercel CLI**:
+   ```bash
+   vercel
+   ```
+   Follow the prompts to configure your project.
+
+4. **Or deploy via Vercel Dashboard**:
+   - Import your GitHub repository
+   - Vercel will automatically detect the configuration
+   - Click "Deploy"
+
+The project uses Vercel serverless functions for the API routes (`/api/generate` and `/api/iterate`), which are automatically deployed as serverless functions.
 
 ### Type-check
 
