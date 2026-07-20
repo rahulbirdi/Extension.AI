@@ -9,20 +9,20 @@ export default function LandingPage({ setView, user }: LandingPageProps) {
   return (
     <div className="relative overflow-hidden transition-colors">
       {/* Background Radial Purple Glows */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-purple-600/10 blur-[120px] dark:bg-purple-600/15" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-emerald-600/10 blur-[120px] dark:bg-emerald-600/15" />
       <div className="pointer-events-none absolute top-[40%] right-10 h-[300px] w-[300px] rounded-full bg-indigo-600/5 blur-[100px] dark:bg-indigo-600/10" />
 
       {/* Hero Section */}
       <section className="mx-auto max-w-7xl px-4 pt-16 pb-12 text-center sm:px-6 lg:px-8 sm:pt-24 md:pt-28">
         {/* Powered Pill */}
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50/60 px-4 py-1.5 text-xs font-semibold text-purple-700 dark:border-purple-500/20 dark:bg-purple-950/40 dark:text-purple-300">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/60 px-4 py-1.5 text-xs font-semibold text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-950/40 dark:text-emerald-300">
           <span>Powered by Gemini & Qwen 2.5</span>
         </div>
 
         {/* Headline */}
         <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl md:text-6xl dark:text-white leading-tight">
           Build Chrome Extensions <br />
-          <span className="bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent dark:from-purple-400 dark:to-indigo-400">
+          <span className="bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent dark:from-emerald-400 dark:to-cyan-400">
             with Words
           </span>
         </h1>
@@ -36,7 +36,7 @@ export default function LandingPage({ setView, user }: LandingPageProps) {
         <div className="mt-8 flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 max-w-md mx-auto sm:max-w-none px-4">
           <button
             onClick={() => setView(user ? "generate" : "signup")}
-            className="rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-lg shadow-indigo-500/20 transition-all text-center"
+            className="rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-lg shadow-cyan-500/20 transition-all text-center"
             id="hero-start-btn"
           >
             Start Building Free
@@ -92,7 +92,7 @@ export default function LandingPage({ setView, user }: LandingPageProps) {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {/* Step 1 */}
             <div className="relative flex flex-col items-center text-center bg-white dark:bg-[#0a0a0f] p-5 rounded-2xl border border-zinc-100 dark:border-zinc-900 md:border-none z-10 transition-all">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-purple-600 text-white shadow-lg shadow-purple-500/20 font-extrabold text-base">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg shadow-purple-500/20 font-extrabold text-base">
                 01
               </div>
               <h3 className="mt-4 text-base sm:text-lg font-bold text-zinc-900 dark:text-white">Describe Your Idea</h3>
@@ -103,7 +103,7 @@ export default function LandingPage({ setView, user }: LandingPageProps) {
 
             {/* Step 2 */}
             <div className="relative flex flex-col items-center text-center bg-white dark:bg-[#0a0a0f] p-5 rounded-2xl border border-zinc-100 dark:border-zinc-900 md:border-none z-10 transition-all">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-600 text-white shadow-lg shadow-indigo-500/20 font-extrabold text-base">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-600 text-white shadow-lg shadow-cyan-500/20 font-extrabold text-base">
                 02
               </div>
               <h3 className="mt-4 text-base sm:text-lg font-bold text-zinc-900 dark:text-white">AI Generates Code</h3>
@@ -114,7 +114,7 @@ export default function LandingPage({ setView, user }: LandingPageProps) {
 
             {/* Step 3 */}
             <div className="relative flex flex-col items-center text-center bg-white dark:bg-[#0a0a0f] p-5 rounded-2xl border border-zinc-100 dark:border-zinc-900 md:border-none z-10 transition-all">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-600 text-white shadow-lg shadow-teal-500/20 font-extrabold text-base">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-600 text-white shadow-lg shadow-cyan-500/20 font-extrabold text-base">
                 03
               </div>
               <h3 className="mt-4 text-base sm:text-lg font-bold text-zinc-900 dark:text-white">Download & Install</h3>

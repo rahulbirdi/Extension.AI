@@ -32,7 +32,7 @@ export default function Header({
           id="nav-logo"
         >
           <span className="font-sans text-lg font-bold tracking-tight text-zinc-900 dark:text-white">
-            Manifest<span className="text-purple-500">AI</span>
+            Manifest<span className="text-emerald-500">AI</span>
           </span>
         </div>
 
@@ -41,7 +41,7 @@ export default function Header({
           <button
             onClick={() => setView("templates")}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${currentView === "templates"
-              ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+              ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400"
               : "text-zinc-600 dark:text-zinc-400"
               }`}
             id="nav-templates"
@@ -51,7 +51,7 @@ export default function Header({
           <button
             onClick={() => setView("gallery")}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${currentView === "gallery"
-              ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+              ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400"
               : "text-zinc-600 dark:text-zinc-400"
               }`}
             id="nav-gallery"
@@ -64,7 +64,7 @@ export default function Header({
               <button
                 onClick={() => setView("generate")}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${currentView === "generate"
-                  ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+                  ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400"
                   : "text-zinc-600 dark:text-zinc-400"
                   }`}
                 id="nav-generate"
@@ -74,7 +74,7 @@ export default function Header({
               <button
                 onClick={() => setView("dashboard")}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${currentView === "dashboard"
-                  ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+                  ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400"
                   : "text-zinc-600 dark:text-zinc-400"
                   }`}
                 id="nav-dashboard"
@@ -175,7 +175,7 @@ export default function Header({
               </button>
               <button
                 onClick={() => setView("signup")}
-                className="rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-1.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/10"
+                className="rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 px-4 py-1.5 text-sm font-semibold text-white shadow-md shadow-cyan-500/10"
                 id="signup-nav-btn"
               >
                 Sign Up
@@ -204,7 +204,7 @@ export default function Header({
               setMobileMenuOpen(false);
             }}
             className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${currentView === "templates"
-              ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+              ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400"
               : "text-zinc-600 dark:text-zinc-400"
               }`}
           >
@@ -216,7 +216,7 @@ export default function Header({
               setMobileMenuOpen(false);
             }}
             className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${currentView === "gallery"
-              ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+              ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400"
               : "text-zinc-600 dark:text-zinc-400"
               }`}
           >
@@ -231,7 +231,7 @@ export default function Header({
                   setMobileMenuOpen(false);
                 }}
                 className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${currentView === "generate"
-                  ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+                  ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400"
                   : "text-zinc-600 dark:text-zinc-400"
                   }`}
               >
@@ -243,7 +243,7 @@ export default function Header({
                   setMobileMenuOpen(false);
                 }}
                 className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${currentView === "dashboard"
-                  ? "bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400"
+                  ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400"
                   : "text-zinc-600 dark:text-zinc-400"
                   }`}
               >
@@ -296,7 +296,7 @@ export default function Header({
                   setView("signup");
                   setMobileMenuOpen(false);
                 }}
-                className="w-full text-center py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-indigo-600 text-white"
+                className="w-full text-center py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-white"
               >
                 Sign Up
               </button>

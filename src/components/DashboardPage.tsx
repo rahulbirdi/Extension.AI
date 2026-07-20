@@ -38,7 +38,7 @@ export default function DashboardPage({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
-            My <span className="bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent dark:from-purple-400 dark:to-indigo-400">Extensions</span>
+            My <span className="bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent dark:from-emerald-400 dark:to-cyan-400">Extensions</span>
           </h1>
           <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
             Monitor, edit, test, and package all your AI-crafted web tools.
@@ -46,7 +46,7 @@ export default function DashboardPage({
         </div>
         <button
           onClick={() => setView("generate")}
-          className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-500/20 self-start sm:self-center"
+          className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-500/20 self-start sm:self-center"
           id="dashboard-new-ext-btn"
         >
           <span>New Extension</span>
@@ -81,7 +81,7 @@ export default function DashboardPage({
           placeholder="Search your generated extensions..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="block w-full rounded-xl border border-zinc-200 bg-white py-3 px-4 text-xs sm:text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-purple-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-purple-500 shadow-xs transition-colors"
+          className="block w-full rounded-xl border border-zinc-200 bg-white py-3 px-4 text-xs sm:text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-emerald-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-emerald-500 shadow-xs transition-colors"
           id="dashboard-search-input"
         />
       </div>
@@ -140,7 +140,7 @@ export default function DashboardPage({
                     {/* Download ZIP */}
                     <button
                       onClick={() => onDownloadProject(ext)}
-                      className="flex items-center gap-1 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 px-3 py-1.5 text-xs font-bold text-white shadow-xs transition-colors"
+                      className="flex items-center gap-1 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 px-3 py-1.5 text-xs font-bold text-white shadow-xs transition-colors"
                       title="Download Packaged .ZIP"
                     >
                       <span>[ZIP]</span>
@@ -179,7 +179,7 @@ export default function DashboardPage({
           </p>
           <button
             onClick={() => setView("generate")}
-            className="mt-8 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/20"
+            className="mt-8 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/20"
             id="dashboard-create-first"
           >
             Create Your First Extension

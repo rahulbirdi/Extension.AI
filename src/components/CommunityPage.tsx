@@ -40,9 +40,9 @@ export default function CommunityPage({ onClone, publishedExtensions }: Communit
 
   // Pre-configured linear-gradients to simulate colorful cover thumbnails
   const GRADIENTS = [
-    "from-purple-600 via-pink-600 to-red-500",
+    "from-emerald-500 via-pink-600 to-red-500",
     "from-blue-600 via-cyan-500 to-indigo-500",
-    "from-emerald-500 via-teal-600 to-indigo-600",
+    "from-emerald-500 via-teal-600 to-cyan-500",
     "from-orange-500 via-amber-500 to-yellow-400",
     "from-fuchsia-600 via-purple-600 to-violet-600",
     "from-rose-500 via-pink-500 to-indigo-500",
@@ -72,7 +72,7 @@ export default function CommunityPage({ onClone, publishedExtensions }: Communit
           placeholder="Search extensions or prompts..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="block w-full rounded-2xl border border-zinc-200 bg-white py-3.5 px-4 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-purple-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-purple-500 shadow-sm transition-colors"
+          className="block w-full rounded-2xl border border-zinc-200 bg-white py-3.5 px-4 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-emerald-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-emerald-500 shadow-sm transition-colors"
           id="gallery-search-input"
         />
       </div>
@@ -134,7 +134,7 @@ export default function CommunityPage({ onClone, publishedExtensions }: Communit
                   {/* Clone button */}
                   <button
                     onClick={(e) => handleCloneClick(ext, e)}
-                    className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-indigo-500/10"
+                    className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-md shadow-cyan-500/10"
                     id={`clone-btn-${ext.id}`}
                   >
                     <span>Clone ({ext.clones})</span>

@@ -57,13 +57,13 @@ export default function AuthPages({ initialMode, onAuthSuccess, setView }: AuthP
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-12 transition-colors sm:px-6 lg:px-8">
       {/* Background decoration elements */}
-      <div className="pointer-events-none absolute left-10 bottom-10 h-72 w-72 rounded-full bg-purple-600/5 blur-[100px]" />
+      <div className="pointer-events-none absolute left-10 bottom-10 h-72 w-72 rounded-full bg-emerald-600/5 blur-[100px]" />
       <div className="pointer-events-none absolute right-10 top-10 h-72 w-72 rounded-full bg-indigo-600/5 blur-[100px]" />
 
       <div className="w-full max-w-md space-y-8 rounded-3xl border border-zinc-200 bg-white p-8 shadow-xl dark:border-zinc-800/80 dark:bg-zinc-900/60 backdrop-blur-md">
         {/* Branding header */}
         <div className="flex flex-col items-center">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 shadow-xs mb-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 shadow-xs mb-3">
             {/* ManifestAI icon — lightning bolt */}
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
@@ -72,7 +72,7 @@ export default function AuthPages({ initialMode, onAuthSuccess, setView }: AuthP
           <h2 className="text-center text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
             {mode === "signup" ? (
               <>
-                Create <span className="bg-gradient-to-r from-amber-500 to-amber-600 bg-clip-text text-transparent dark:from-yellow-400 dark:to-amber-500">Account</span>
+                Create <span className="bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent dark:from-emerald-400 dark:to-cyan-500">Account</span>
               </>
             ) : (
               "Welcome Back"
@@ -105,7 +105,7 @@ export default function AuthPages({ initialMode, onAuthSuccess, setView }: AuthP
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="John Doe"
-                  className="block w-full rounded-xl border border-zinc-200 bg-zinc-50/50 py-3 px-4 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-purple-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-purple-500 transition-colors"
+                  className="block w-full rounded-xl border border-zinc-200 bg-zinc-50/50 py-3 px-4 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-emerald-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-emerald-500 transition-colors"
                   id="signup-name-input"
                 />
               </div>
@@ -121,7 +121,7 @@ export default function AuthPages({ initialMode, onAuthSuccess, setView }: AuthP
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="block w-full rounded-xl border border-zinc-200 bg-zinc-50/50 py-3 px-4 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-purple-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-purple-500 transition-colors"
+                className="block w-full rounded-xl border border-zinc-200 bg-zinc-50/50 py-3 px-4 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-emerald-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-emerald-500 transition-colors"
                 id="auth-email-input"
               />
             </div>
@@ -137,7 +137,7 @@ export default function AuthPages({ initialMode, onAuthSuccess, setView }: AuthP
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="block w-full rounded-xl border border-zinc-200 bg-zinc-50/50 py-3 pl-4 pr-16 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-purple-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-purple-500 transition-colors"
+                  className="block w-full rounded-xl border border-zinc-200 bg-zinc-50/50 py-3 pl-4 pr-16 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-emerald-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-emerald-500 transition-colors"
                   id="auth-password-input"
                 />
                 <button
@@ -160,7 +160,7 @@ export default function AuthPages({ initialMode, onAuthSuccess, setView }: AuthP
           <div>
             <button
               type="submit"
-              className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-500/20 transition-all"
+              className="flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-500/20 transition-all"
               id="auth-submit-btn"
             >
               {mode === "signup" ? "Create Account" : "Sign In"}
@@ -171,7 +171,7 @@ export default function AuthPages({ initialMode, onAuthSuccess, setView }: AuthP
         <div className="flex items-center justify-between mt-6 text-xs text-zinc-400">
           <button
             onClick={autofillDemo}
-            className="text-purple-500 font-semibold"
+            className="text-emerald-500 font-semibold"
             id="demo-autofill-btn"
           >
             Demo Autofill

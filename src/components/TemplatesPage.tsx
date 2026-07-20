@@ -48,7 +48,7 @@ export default function TemplatesPage({ onUseTemplate }: TemplatesPageProps) {
       {/* Header text */}
       <div className="text-center sm:text-left">
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
-          Extension <span className="bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent dark:from-purple-400 dark:to-indigo-400">Templates</span>
+          Extension <span className="bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent dark:from-emerald-400 dark:to-cyan-400">Templates</span>
         </h1>
         <p className="mt-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
           Kickstart your workflow. Pick an extension template for instant, professional AI-driven generation.
@@ -62,7 +62,7 @@ export default function TemplatesPage({ onUseTemplate }: TemplatesPageProps) {
           placeholder="Search templates..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="block w-full rounded-xl border border-zinc-200 bg-white py-3 px-4 text-xs sm:text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-purple-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-purple-500 shadow-xs transition-colors"
+          className="block w-full rounded-xl border border-zinc-200 bg-white py-3 px-4 text-xs sm:text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-emerald-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-emerald-500 shadow-xs transition-colors"
           id="template-search-input"
         />
       </div>
@@ -77,7 +77,7 @@ export default function TemplatesPage({ onUseTemplate }: TemplatesPageProps) {
               onClick={() => setActiveCategory(cat.id)}
               className={`inline-block rounded-full px-4 py-2 text-xs font-semibold border transition-all duration-150 ${
                 isActive
-                  ? "bg-purple-600 border-purple-600 text-white shadow-xs dark:bg-purple-600 dark:border-purple-600"
+                  ? "bg-emerald-600 border-purple-600 text-white shadow-xs dark:bg-emerald-600 dark:border-purple-600"
                   : "bg-white border-zinc-200 text-zinc-600 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-400"
               }`}
               id={`cat-pill-${cat.id.toLowerCase().replace(/\s+/g, "-")}`}
@@ -127,12 +127,12 @@ export default function TemplatesPage({ onUseTemplate }: TemplatesPageProps) {
 
               {/* Card Footer actions */}
               <div className="mt-5 flex items-center justify-between pt-4 border-t border-zinc-100 dark:border-zinc-800/50">
-                <span className="text-[10px] font-extrabold uppercase tracking-wide text-purple-600 dark:text-purple-400">
+                <span className="text-[10px] font-extrabold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
                   {tpl.category}
                 </span>
                 <button
                   onClick={() => onUseTemplate(tpl)}
-                  className="rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-xs"
+                  className="rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-4 py-2 text-xs font-bold text-white shadow-xs"
                 >
                   Use Template
                 </button>

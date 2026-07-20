@@ -35,7 +35,7 @@ export default function GenerationProgress({
                     isCompleted
                       ? "border-green-500 bg-green-50 text-green-600 dark:bg-green-950/30 dark:text-green-400"
                       : isActive
-                      ? "border-purple-500 bg-purple-50 text-purple-600 dark:bg-purple-950/30 dark:text-purple-400 animate-pulse"
+                      ? "border-emerald-500 bg-emerald-50 text-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-400 animate-pulse"
                       : "border-zinc-300 bg-zinc-50 text-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-600"
                   }`}
                 >
@@ -92,7 +92,7 @@ export default function GenerationProgress({
                     isCompleted
                       ? "text-green-600 dark:text-green-400"
                       : isActive
-                      ? "text-purple-600 dark:text-purple-400 font-semibold"
+                      ? "text-emerald-600 dark:text-emerald-400 font-semibold"
                       : "text-zinc-400 dark:text-zinc-600"
                   }`}
                 >
@@ -107,7 +107,7 @@ export default function GenerationProgress({
                     step.id < currentStep
                       ? "bg-green-500"
                       : step.id === currentStep
-                      ? "bg-purple-500"
+                      ? "bg-emerald-500"
                       : "bg-zinc-300 dark:bg-zinc-700"
                   }`}
                 />

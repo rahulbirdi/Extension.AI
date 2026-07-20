@@ -525,7 +525,7 @@ export default function GeneratePage({
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
-                  Generate <span className="bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent dark:from-purple-400 dark:to-indigo-400">Extension</span>
+                  Generate <span className="bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent dark:from-emerald-400 dark:to-cyan-400">Extension</span>
                 </h1>
                 <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
                   Transcribe your idea into complete functional packages instantly.
@@ -535,7 +535,7 @@ export default function GeneratePage({
               {/* Blueprints modal trigger button */}
               <button
                 onClick={() => setBlueprintsOpen(true)}
-                className="flex items-center gap-1.5 rounded-xl border border-purple-200 bg-purple-50/60 px-4 py-2 text-xs font-bold text-purple-700 dark:border-purple-500/20 dark:bg-purple-950/40 dark:text-purple-300 transition-all"
+                className="flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/60 px-4 py-2 text-xs font-bold text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-950/40 dark:text-emerald-300 transition-all"
                 id="blueprints-modal-trigger"
               >
                 <Zap className="h-4 w-4" />
@@ -554,7 +554,7 @@ export default function GeneratePage({
                     e.target.style.height = e.target.scrollHeight + 'px';
                   }}
                   placeholder="Describe your Chrome extension (e.g. A Pomodoro focus timer that displays progress in a beautifully themed popup and keeps stats of completed intervals)..."
-                  className="block min-h-[100px] max-h-[300px] w-full rounded-xl border border-zinc-200 bg-zinc-50/50 p-4 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-purple-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-purple-500 transition-colors resize-none overflow-y-auto sm:text-base"
+                  className="block min-h-[100px] max-h-[300px] w-full rounded-xl border border-zinc-200 bg-zinc-50/50 p-4 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-emerald-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-emerald-500 transition-colors resize-none overflow-y-auto sm:text-base"
                   id="main-prompt-input"
                 />
               </div>
@@ -571,21 +571,21 @@ export default function GeneratePage({
                   <button
                     type="button"
                     onClick={() => handleSuggestionClick("Block all ads on YouTube")}
-                    className="chip-pill rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 hover:border-purple-400/50 hover:bg-purple-50/40 dark:hover:bg-purple-950/30 dark:hover:text-purple-300 transition-colors text-left"
+                    className="chip-pill rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 hover:border-emerald-400/50 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 dark:hover:text-emerald-300 transition-colors text-left"
                   >
                     Block all ads on YouTube
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSuggestionClick("Add a dark mode to any website")}
-                    className="chip-pill rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 hover:border-purple-400/50 hover:bg-purple-50/40 dark:hover:bg-purple-950/30 dark:hover:text-purple-300 transition-colors text-left"
+                    className="chip-pill rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 hover:border-emerald-400/50 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 dark:hover:text-emerald-300 transition-colors text-left"
                   >
                     Add a dark mode to any website
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSuggestionClick("Show word count on any page")}
-                    className="chip-pill rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 hover:border-purple-400/50 hover:bg-purple-50/40 dark:hover:bg-purple-950/30 dark:hover:text-purple-300 transition-colors text-left"
+                    className="chip-pill rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 hover:border-emerald-400/50 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 dark:hover:text-emerald-300 transition-colors text-left"
                   >
                     Show word count on any page
                   </button>
@@ -612,7 +612,7 @@ export default function GeneratePage({
                 type="submit"
                 disabled={!prompt.trim()}
                 className={`btn-gradient flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-bold text-white transition-all duration-300 ${prompt.trim()
-                  ? "bg-gradient-to-r from-purple-600 to-indigo-600 shadow-[0_0_20px_rgba(168,85,247,0.6)] hover:shadow-[0_0_30px_rgba(168,85,247,0.8)] animate-[pulse_2s_ease-in-out_infinite]"
+                  ? "bg-gradient-to-r from-emerald-500 to-cyan-500 shadow-[0_0_20px_rgba(16,185,129,0.6)] hover:shadow-[0_0_30px_rgba(6,182,212,0.8)] animate-[pulse_2s_ease-in-out_infinite]"
                   : "bg-zinc-200 dark:bg-zinc-800 text-zinc-400 !transform-none !shadow-none cursor-not-allowed"
                   }`}
                 id="prompt-submit-btn"
@@ -627,7 +627,7 @@ export default function GeneratePage({
           <div className="lg:col-span-5 flex flex-col justify-center items-center text-center p-8 rounded-3xl border border-zinc-200/80 bg-zinc-50/30 dark:border-zinc-800 dark:bg-zinc-950/25 relative overflow-hidden min-h-[300px]">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(124,58,237,0.02),transparent_60%)]" />
             <div className="mb-4">
-              <Code className="h-16 w-16 text-purple-500 dark:text-purple-400" />
+              <Code className="h-16 w-16 text-emerald-500 dark:text-emerald-400" />
             </div>
             <h2 className="text-lg font-bold text-zinc-900 dark:text-white">AI Canvas Ready</h2>
             <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400 max-w-xs leading-relaxed">
@@ -635,7 +635,7 @@ export default function GeneratePage({
             </p>
             <button
               onClick={() => setBlueprintsOpen(true)}
-              className="mt-4 flex items-center gap-2 rounded-xl border border-purple-200 bg-purple-50/60 px-4 py-2 text-xs font-bold text-purple-700 dark:border-purple-500/20 dark:bg-purple-950/40 dark:text-purple-300 transition-all"
+              className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/60 px-4 py-2 text-xs font-bold text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-950/40 dark:text-emerald-300 transition-all"
               id="prompt-starter-blueprint"
             >
               <Zap className="h-4 w-4" />
@@ -658,7 +658,7 @@ export default function GeneratePage({
               </p>
               <div className="mt-3 flex items-center justify-between">
                 <span className="text-[10px] text-zinc-500">
-                  Version: <b className="text-purple-500">v{currentProject.revisions.length}</b>
+                  Version: <b className="text-emerald-500">v{currentProject.revisions.length}</b>
                 </span>
                 <button
                   onClick={() => {
@@ -698,7 +698,7 @@ export default function GeneratePage({
                   >
                     <div
                       className={`rounded-2xl px-3.5 py-2.5 text-xs ${msg.sender === "user"
-                        ? "bg-purple-600 text-white font-medium rounded-tr-none shadow-sm"
+                        ? "bg-emerald-600 text-white font-medium rounded-tr-none shadow-sm"
                         : "bg-zinc-100 text-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 rounded-tl-none border border-zinc-200/50 dark:border-zinc-800/60"
                         }`}
                     >
@@ -753,14 +753,14 @@ export default function GeneratePage({
                   onChange={(e) => setCopilotInput(e.target.value)}
                   placeholder="Describe code changes..."
                   disabled={copilotLoading}
-                  className="flex-1 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-purple-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-purple-500"
+                  className="flex-1 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-emerald-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-emerald-500"
                   id="copilot-input-field"
                 />
                 <button
                   type="submit"
                   disabled={!copilotInput.trim() || copilotLoading}
                   className={`flex h-8 px-3.5 items-center justify-center rounded-xl text-xs font-bold text-white ${copilotInput.trim() && !copilotLoading
-                    ? "bg-purple-600"
+                    ? "bg-emerald-600"
                     : "bg-zinc-200 dark:bg-zinc-850 text-zinc-400"
                     }`}
                   id="copilot-submit-btn"
@@ -805,7 +805,7 @@ export default function GeneratePage({
                 </button>
                 <button
                   onClick={handleZipDownload}
-                  className="rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-500/10 transition-all"
+                  className="rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-5 py-2 text-xs font-bold text-white shadow-md shadow-cyan-500/10 transition-all"
                   id="download-zip-btn"
                 >
                   <span>Download .zip</span>
@@ -830,7 +830,7 @@ export default function GeneratePage({
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id as any)}
                     className={`border-b-2 px-4 py-3.5 text-xs font-bold tracking-tight transition-all whitespace-nowrap ${isActive
-                      ? "border-purple-600 text-purple-600 dark:border-purple-400 dark:text-purple-400"
+                      ? "border-purple-600 text-emerald-600 dark:border-emerald-400 dark:text-emerald-400"
                       : "border-transparent text-zinc-500 dark:text-zinc-400"
                       }`}
                   >
@@ -851,7 +851,7 @@ export default function GeneratePage({
                       <button
                         onClick={() => setDeviceMode("popup")}
                         className={`rounded-lg px-2.5 py-1 text-[10px] font-bold ${deviceMode === "popup"
-                          ? "bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-400"
+                          ? "bg-purple-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400"
                           : "text-zinc-500"
                           }`}
                         title="Popup width: 320px"
@@ -861,7 +861,7 @@ export default function GeneratePage({
                       <button
                         onClick={() => setDeviceMode("tablet")}
                         className={`rounded-lg px-2.5 py-1 text-[10px] font-bold ${deviceMode === "tablet"
-                          ? "bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-400"
+                          ? "bg-purple-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400"
                           : "text-zinc-500"
                           }`}
                         title="Tablet width: 480px"
@@ -871,7 +871,7 @@ export default function GeneratePage({
                       <button
                         onClick={() => setDeviceMode("full")}
                         className={`rounded-lg px-2.5 py-1 text-[10px] font-bold ${deviceMode === "full"
-                          ? "bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-400"
+                          ? "bg-purple-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400"
                           : "text-zinc-500"
                           }`}
                         title="Full Width: 100%"
@@ -946,7 +946,7 @@ export default function GeneratePage({
                             key={file.path}
                             onClick={() => setSelectedFilePath(file.path)}
                             className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs text-left font-mono truncate transition-all ${isSelected
-                              ? "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-400 font-semibold"
+                              ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 font-semibold"
                               : "text-zinc-600 dark:text-zinc-400"
                               }`}
                           >
@@ -1037,11 +1037,11 @@ export default function GeneratePage({
                     {currentProject.revisions.map((rev, index) => (
                       <div key={rev.id} className="relative">
                         {/* Bullet point */}
-                        <span className="absolute -left-[21px] top-1.5 flex h-3 w-3 items-center justify-center rounded-full bg-purple-600 ring-4 ring-white dark:ring-[#0d0d12]" />
+                        <span className="absolute -left-[21px] top-1.5 flex h-3 w-3 items-center justify-center rounded-full bg-emerald-600 ring-4 ring-white dark:ring-[#0d0d12]" />
 
                         <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950 shadow-xs max-w-2xl">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-extrabold text-purple-600 dark:text-purple-400 font-mono uppercase">
+                            <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 font-mono uppercase">
                               v{index + 1}: Revision {rev.id}
                             </span>
                             <span className="text-[10px] text-zinc-400 font-mono">
@@ -1081,7 +1081,7 @@ export default function GeneratePage({
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                     {/* Icon Card 1 */}
                     <div className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950 text-center flex flex-col items-center">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-bold text-xs shadow-xs mb-4">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 text-white font-bold text-xs shadow-xs mb-4">
                         16
                       </div>
                       <span className="block text-xs font-bold text-zinc-900 dark:text-white">icon_16.png</span>
@@ -1090,7 +1090,7 @@ export default function GeneratePage({
 
                     {/* Icon Card 2 */}
                     <div className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950 text-center flex flex-col items-center">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-bold text-xs shadow-xs mb-4">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 text-white font-bold text-xs shadow-xs mb-4">
                         48
                       </div>
                       <span className="block text-xs font-bold text-zinc-900 dark:text-white">icon_48.png</span>
@@ -1099,7 +1099,7 @@ export default function GeneratePage({
 
                     {/* Icon Card 3 */}
                     <div className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950 text-center flex flex-col items-center">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-bold text-xs shadow-xs mb-4">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 text-white font-bold text-xs shadow-xs mb-4">
                         128
                       </div>
                       <span className="block text-xs font-bold text-zinc-900 dark:text-white">icon_128.png</span>
@@ -1159,9 +1159,9 @@ export default function GeneratePage({
                     </p>
                     <textarea
                       placeholder="Paste your error message here..."
-                      className="w-full h-32 rounded-lg border border-zinc-300 bg-zinc-50 p-3 text-xs text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-purple-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-purple-500 resize-none"
+                      className="w-full h-32 rounded-lg border border-zinc-300 bg-zinc-50 p-3 text-xs text-zinc-900 outline-none placeholder:text-zinc-400 focus:border-emerald-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-600 dark:focus:border-emerald-500 resize-none"
                     />
-                    <button className="mt-3 rounded-lg bg-purple-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-purple-700">
+                    <button className="mt-3 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-purple-700">
                       Analyze & Fix
                     </button>
                   </div>
@@ -1206,7 +1206,7 @@ export default function GeneratePage({
                     >
                       <div>
                         <div className="flex items-start justify-between">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wide text-purple-600 dark:text-purple-400">
+                          <span className="text-[10px] font-extrabold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
                             {tpl.category}
                           </span>
                           <span className="text-[9px] font-bold text-zinc-400 bg-white border border-zinc-100 px-2 py-0.5 rounded-full dark:bg-zinc-900 dark:border-zinc-800">
@@ -1220,7 +1220,7 @@ export default function GeneratePage({
                           {tpl.description}
                         </p>
                       </div>
-                      <div className="flex items-center justify-end mt-4 text-[10px] font-bold text-purple-600 dark:text-purple-400">
+                      <div className="flex items-center justify-end mt-4 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
                         <span>Select Blueprint</span>
                       </div>
                     </div>
