@@ -1,9 +1,6 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "runtimes": {
-    "api/**/*.ts": "nodejs20.x"
-  },
   "rewrites": [
     {
       "source": "/api/:path*",
