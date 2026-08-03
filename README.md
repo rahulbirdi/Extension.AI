@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧩 AI.Extension
+# 🧩 ManifestAI
 
 **Build, preview, and package Chrome extensions with plain English.**
 
@@ -12,7 +12,7 @@ Describe the extension you want. Gemini writes the full Manifest V3 source. Down
 
 ## Overview
 
-Extensio.ai is an AI-powered Chrome extension generator. Users describe what they want in natural language, and the app calls the Gemini API to generate a complete, working Manifest V3 extension — `manifest.json`, `popup.html`, `popup.js`, `popup.css`, and any content/background scripts the extension needs. From there, users can iterate on the extension conversationally, browse a template gallery, publish to a community showcase, and download a packaged `.zip` ready to load into Chrome.
+ManifestAI is an AI-powered Chrome extension generator. Users describe what they want in natural language, and the app calls the Gemini API to generate a complete, working Manifest V3 extension — `manifest.json`, `popup.html`, `popup.js`, `popup.css`, and any content/background scripts the extension needs. From there, users can iterate on the extension conversationally, browse a template gallery, publish to a community showcase, and download a packaged `.zip` ready to load into Chrome.
 
 ## Features
 
@@ -40,7 +40,7 @@ Extensio.ai is an AI-powered Chrome extension generator. Users describe what the
 ## Project Structure
 
 ```
-Extension.AI/
+ManifestAI/
 ├── server.ts               # Express server + Gemini API routes (/api/generate, /api/iterate)
 ├── index.html               # Vite entry HTML
 ├── src/
@@ -75,8 +75,8 @@ Extension.AI/
 ### Installation
 
 ```bash
-git clone https://github.com/rahulbirdi/Extension.AI.git
-cd Extension.AI
+git clone https://github.com/rahulbirdi/ManifestAI.git
+cd ManifestAI
 npm install
 ```
 
@@ -142,5 +142,5 @@ No license file is currently included in this repository. Add one (e.g. MIT) if 
 ---
 
 <div align="center">
-<sub>© 2026 Extensio.ai — Build, preview, test, and pack Chrome extensions with words.</sub>
+<sub>© 2026 ManifestAI — Build, preview, test, and pack Chrome extensions with words.</sub>
 </div>
